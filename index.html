@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voz das RAs - Painel de Diagnóstico e Storytelling</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="video" class="logo-icon"></i>
+                    <span>Voz das RAs</span>
+                </div>
+                <span class="badge">DF Storytelling</span>
+                <button class="sidebar-close" id="sidebar-close" aria-label="Fechar menu">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-btn active" data-tab="visao-geral">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Visão Geral</span>
+                </button>
+                <button class="nav-btn" data-tab="diagnostico">
+                    <i data-lucide="alert-triangle"></i>
+                    <span>Diagnóstico por RA</span>
+                </button>
+                <button class="nav-btn" data-tab="roteiros">
+                    <i data-lucide="clapperboard"></i>
+                    <span>Roteiros de Vídeo</span>
+                </button>
+                <button class="nav-btn" data-tab="sem-filtro">
+                    <i data-lucide="database"></i>
+                    <span>Dados Sem Filtro</span>
+                </button>
+                <button class="nav-btn" data-tab="painel-tecnico">
+                    <i data-lucide="presentation"></i>
+                    <span>Painel Técnico</span>
+                </button>
+                <button class="nav-btn" data-tab="curadorias">
+                    <i data-lucide="badge-check"></i>
+                    <span>Painel Curadorias</span>
+                </button>
+                <button class="nav-btn" data-tab="campanha">
+                    <i data-lucide="lightbulb"></i>
+                    <span>Ideias de Vídeos</span>
+                </button>
+                <button class="nav-btn" data-tab="instagram">
+                    <i data-lucide="trending-up"></i>
+                    <span>Alcance Instagram</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <i data-lucide="map-pin" class="profile-icon"></i>
+                    <div>
+                        <h4>Distrito Federal</h4>
+                        <p>Plataforma de Impacto</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="header-info">
+                    <h1 id="page-title">Painel de Impacto Social</h1>
+                    <p class="subtitle">Diagnósticos estruturais e roteiros para vídeos de impacto das Regiões Administrativas do DF.</p>
+                </div>
+                <div class="header-actions">
+                    <span id="current-date" class="date-badge">17/06/2026</span>
+                </div>
+            </header>
+
+            <!-- TAB: VISÃO GERAL -->
+            <section id="tab-visao-geral" class="tab-content active animate-fade-in">
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper cyan">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>~ 1.030.000</h3>
+                            <p>População Estimada das RAs</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper rose">
+                            <i data-lucide="heart-pulse"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Saúde & Saneamento</h3>
+                            <p>Principais Gargalos do DF</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper amber">
+                            <i data-lucide="alert-circle"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>Crítico / Extremo</h3>
+                            <p>Nível Médio de Vulnerabilidade</p>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon-wrapper violet">
+                            <i data-lucide="film"></i>
+                        </div>
+                        <div class="kpi-data">
+                            <h3>28 Roteiros</h3>
+                            <p>Prontos para Gravação</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Container -->
+                <div class="charts-grid">
+                    <div class="chart-card glass">
+                        <div class="card-header">
+                            <h2>Criticidade Geral de Problemas por RA</h2>
+                            <p>Comparativo detalhado em escala de 1 a 5.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="barChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-card glass">
+                        <div class="card-header">
+                            <h2>Distribuição Temática dos Problemas</h2>
+                            <p>Principais áreas de vulnerabilidade social e urbana.</p>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Summary Table -->
+                <div class="summary-card glass">
+                    <div class="card-header">
+                        <h2>Resumo das RAs Analisadas</h2>
+                        <p>Principais dores e vulnerabilidade relativa.</p>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Região Administrativa (RA)</th>
+                                    <th>Criticidade</th>
+                                    <th>Maior Gargalo</th>
+                                    <th>Fator Humano (Arquétipo)</th>
+                                    <th>Ações Indicadas</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="bold">Sol Nascente / Pôr do Sol</td>
+                                    <td><span class="badge-status critical">Extrema (5.0/5)</span></td>
+                                    <td>Falta de Saneamento & Lama</td>
+                                    <td>Seu Raimundo (Pedreiro)</td>
+                                    <td>Drenagem e Asfalto Urgente</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Vicente Pires</td>
+                                    <td><span class="badge-status high">Alta (4.2/5)</span></td>
+                                    <td>Drenagem Pluvial & Enchentes</td>
+                                    <td>Mariana (Comerciante)</td>
+                                    <td>Finalização das Galerias Pluviais</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Estrutural / Santa Luzia</td>
+                                    <td><span class="badge-status critical">Extrema (4.8/5)</span></td>
+                                    <td>Saneamento & Água Potável</td>
+                                    <td>Dona Antônia (Recicladora)</td>
+                                    <td>Água Legal e Inclusão de Catadores</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Ceilândia</td>
+                                    <td><span class="badge-status high">Alta (4.0/5)</span></td>
+                                    <td>Saúde Pública (UPA/HRC)</td>
+                                    <td>Seu Francisco (Aposentado)</td>
+                                    <td>Ampliação de UPAs e Médicos</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Planaltina</td>
+                                    <td><span class="badge-status medium">Média-Alta (3.8/5)</span></td>
+                                    <td>Transporte de Longa Distância</td>
+                                    <td>Joana (Estudante)</td>
+                                    <td>Terminal do Arapoanga e Integração</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Águas Claras</td>
+                                    <td><span class="badge-status medium">Média (3.0/5)</span></td>
+                                    <td>Trânsito & Falta de Hospitais</td>
+                                    <td>Carlos (Gerente)</td>
+                                    <td>Marginais EPTG e Unidade UBS</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Sudoeste / Octogonal</td>
+                                    <td><span class="badge-status low">Baixa (2.0/5)</span></td>
+                                    <td>Estacionamento & Gargalo EPIA</td>
+                                    <td>Beatriz (Servidora)</td>
+                                    <td>Semáforos EPIA e Vagas Compartilhadas</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Itapoã</td>
+                                    <td><span class="badge-status medium">Média-Alta (3.8/5)</span></td>
+                                    <td>Pavimentação & Lazer Juvenil</td>
+                                    <td>Thiago (Barbeiro)</td>
+                                    <td>Espaços PEC e Asfalto Del Lago</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Arniqueira</td>
+                                    <td><span class="badge-status medium">Média (3.2/5)</span></td>
+                                    <td>Falta de Esgoto & Custo REURB</td>
+                                    <td>Roberto (Mestre de Obras)</td>
+                                    <td>Rede Caesb e Regularização Fundiária</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Santa Maria (Porto Rico)</td>
+                                    <td><span class="badge-status critical">Extrema (4.5/5)</span></td>
+                                    <td>Esgoto de Fossa & Falta de Creche</td>
+                                    <td>Dona Francisca (Diarista)</td>
+                                    <td>Rede Esgoto Porto Rico e CEPIs</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Recanto das Emas</td>
+                                    <td><span class="badge-status high">Alta (4.0/5)</span></td>
+                                    <td>Vias Escuras & Vagas Creches</td>
+                                    <td>Marcos (Eletricista)</td>
+                                    <td>Lazer, Iluminação e CEPIs</td>
+                                </tr>
+                                <tr>
+                                    <td class="bold">Paranoá (Paranoá Parque)</td>
+                                    <td><span class="badge-status high">Alta (4.2/5)</span></td>
+                                    <td>Pressão de Água & Creches</td>
+                                    <td>Camila (Atendente)</td>
+                                    <td>Saneamento Caesb e Novas Creches</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DIAGNÓSTICO DETALHADO -->
+            <section id="tab-diagnostico" class="tab-content animate-fade-in">
+                <!-- Selector -->
+                <div class="selector-card glass">
+                    <label for="ra-selector"><i data-lucide="map"></i> Selecione a Região Administrativa para Ver o Diagnóstico:</label>
+                    <select id="ra-selector" class="custom-select">
+                        <option value="sol-nascente">Sol Nascente / Pôr do Sol</option>
+                        <option value="vicente-pires">Vicente Pires</option>
+                        <option value="estrutural">Estrutural (Santa Luzia)</option>
+                        <option value="ceilandia">Ceilândia</option>
+                        <option value="planaltina">Planaltina / Arapoanga</option>
+                        <option value="aguas-claras">Águas Claras</option>
+                        <option value="sudoeste">Sudoeste</option>
+                        <option value="itapoan">Itapoã</option>
+                        <option value="arniqueira">Arniqueira</option>
+                        <option value="santa-maria">Santa Maria (Porto Rico)</option>
+                        <option value="recanto-emas">Recanto das Emas (Chácaras)</option>
+                        <option value="paranoa">Paranoá (Paranoá Parque)</option>
+                    </select>
+                </div>
+
+                <div class="diagnostico-grid">
+                    <!-- Column 1: Context & Problems -->
+                    <div class="diag-col-left">
+                        <div class="details-card glass">
+                            <div class="card-header">
+                                <span class="card-tag" id="diag-ra-category">INFRAESTRUTURA & SANEAMENTO</span>
+                                <h2 id="diag-ra-title">Sol Nascente / Pôr do Sol</h2>
+                            </div>
+                            <div class="card-body">
+                                <h3>Histórico & Contexto</h3>
+                                <p id="diag-ra-history">Surgiu nos anos 90 como chácaras de agricultura e passou por uma expansão urbana explosiva e desregulada. Em 2022, tornou-se oficialmente a maior favela/comunidade urbana do Brasil em número de domicílios, superando a Rocinha (RJ).</p>
+                                
+                                <div class="ra-stats-badge-grid" id="diag-ra-stats-grid">
+                                    <!-- Dynamic stats like population, income, etc. -->
+                                </div>
+
+                                <div class="separator"></div>
+                                
+                                <h3>Principais Problemas Identificados</h3>
+                                <div class="problems-bars" id="diag-ra-problems-bars">
+                                    <!-- Dynamic problem progress bars -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Human Story & Vulnerability -->
+                    <div class="diag-col-right">
+                        <div class="story-card glass highlight-card">
+                            <div class="card-header border-none">
+                                <div class="story-badge"><i data-lucide="user"></i> O Fator Humano (Storytelling)</div>
+                                <h2 id="diag-story-char-name">Seu Raimundo (Pedreiro)</h2>
+                            </div>
+                            <div class="card-body">
+                                <blockquote class="story-quote">
+                                    <p id="diag-story-quote">"Todo dia de chuva é a mesma humilhação de colocar sacola no pé para não sujar o sapato de trabalho no barro."</p>
+                                </blockquote>
+                                <p id="diag-story-desc">Raimundo caminha diariamente sob lama ou poeira até a parada de ônibus para ir trabalhar no Lago Sul. O barro do Sol Nascente testa a dignidade de quem só quer trabalhar.</p>
+                            </div>
+                        </div>
+
+                        <div class="alert-box-card glass" id="diag-action-card">
+                            <div class="alert-title">
+                                <i data-lucide="shield-alert" class="alert-icon"></i>
+                                <span>Ação Governamental Sugerida</span>
+                            </div>
+                            <p id="diag-action-text">Investimento emergencial em drenagem pluvial nos trechos de expansão habitacional recente e ampliação da rede de esgoto da Caesb.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: ROTEIROS DE VÍDEO -->
+            <section id="tab-roteiros" class="tab-content animate-fade-in">
+                <div class="roteiro-header-actions">
+                    <div class="selector-card glass flex-1 margin-none">
+                        <label for="script-selector"><i data-lucide="clapperboard"></i> Selecione o Roteiro de Vídeo:</label>
+                        <select id="script-selector" class="custom-select">
+                            <optgroup label="RAs — Roteiros Originais">
+                                <option value="sol-nascente">Sol Nascente: O Preço da Invisibilidade</option>
+                                <option value="vicente-pires">Vicente Pires: A Correnteza que Arrasta Sonhos</option>
+                                <option value="estrutural">Estrutural: Na Sombra da Montanha de Lixo</option>
+                                <option value="ceilandia">Ceilândia: A Madrugada da Gigante</option>
+                                <option value="planaltina">Planaltina: O Tempo Roubado</option>
+                                <option value="aguas-claras">Águas Claras: O Labirinto Vertical</option>
+                                <option value="sudoeste">Sudoeste: A Saturação da Excelência</option>
+                                <option value="itapoan">Itapoã: A Cidade Sem Praça</option>
+                                <option value="arniqueira">Arniqueira: A Mansão Sem Esgoto</option>
+                                <option value="santa-maria">Santa Maria: A Sacrificada Luta de Fátima</option>
+                                <option value="recanto-emas">Recanto das Emas: Silêncio nas Vielas Escuras</option>
+                                <option value="paranoa">Paranoá: O Abismo do Paranoá Parque</option>
+                            </optgroup>
+                            <optgroup label="RAs — Novos Roteiros (Curadorias)">
+                                <option value="fercal">Fercal: A RA Invisível no Mapa</option>
+                                <option value="samambaia">Samambaia: A Segunda Gigante</option>
+                                <option value="gama">Gama: A Linha de Frente da RIDE</option>
+                                <option value="sao-sebastiao">São Sebastião: Preso na DF-473</option>
+                                <option value="brazlandia">Brazlândia: O Extremo Oeste Esquecido</option>
+                            </optgroup>
+                            <optgroup label="Temáticos — Dados Verificados">
+                                <option value="desigualdade-df">DF: Dezenove Vezes a Mesma Cidade</option>
+                                <option value="saude-centralizada">Saúde: Por Que Tudo Para no Plano Piloto?</option>
+                                <option value="feminicidios-df">DF: Vinte e Oito Vidas — Feminicídio em 2025</option>
+                                <option value="habitacao-df">DF: Cem Mil Pessoas Sem Moradia Digna</option>
+                            </optgroup>
+                            <optgroup label="Campanha — Dados Reais (Sua Pauta)">
+                                <option value="campanha-uber-pontos-espera-df">Pontos de Espera Uber — Estilo Aeroporto</option>
+                                <option value="campanha-uber-pontos-df">Pontos de Uber no DF: Conversa com Motorista</option>
+                                <option value="campanha-parque-iluminacao">Parque da Cidade: Treino Noturno no Escuro</option>
+                                <option value="campanha-banheiros-parques">Banheiros nos Parques: Reforma e Manutenção</option>
+                                <option value="campanha-calcadas-lago-norte">Lago Norte: Asfalto Novo, Calçada Antiga</option>
+                                <option value="campanha-postinho-df">Postinho: Pouca Equipe, Fila Grande</option>
+                                <option value="campanha-monitoramento-ln">Lago Norte: Câmeras, Rondas e Comunidade</option>
+                                <option value="campanha-acao-social-rua">Situação de Rua: Mobilização Social</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    
+                    <div class="script-btn-group">
+                        <button class="btn btn-secondary" id="btn-copy-script">
+                            <i data-lucide="copy"></i> Copiar Roteiro Completo
+                        </button>
+                        <button class="btn btn-primary" id="btn-copy-audio">
+                            <i data-lucide="mic"></i> Copiar Apenas Narração
+                        </button>
+                        <button class="btn btn-instagram" id="btn-copy-instagram">
+                            <i data-lucide="instagram"></i> Copiar Legenda Instagram
+                        </button>
+                    </div>
+                </div>
+
+                <div class="script-view-grid">
+                    <!-- Script Sidebar / Teleprompter Details -->
+                    <div class="script-meta-card glass">
+                        <div class="card-header">
+                            <h2>Especificações do Vídeo</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="meta-item">
+                                <span class="meta-label">Estilo Sugerido:</span>
+                                <span class="meta-value" id="script-meta-style">Reels / TikTok / Shorts (Vertical)</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Duração Prevista:</span>
+                                <span class="meta-value font-mono" id="script-meta-duration">~ 60s</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Música / Trilha:</span>
+                                <span class="meta-value" id="script-meta-music">Melancólica que se torna resiliente e inspiradora.</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">Gatilho Emocional:</span>
+                                <span class="meta-value" id="script-meta-trigger">Empatia, dignidade e cobrança social.</span>
+                            </div>
+                            <div class="meta-item instagram-meta-row">
+                                <span class="meta-label">Plataforma:</span>
+                                <span class="meta-value instagram-badge" id="script-meta-platform">Instagram Reels · 9:16</span>
+                            </div>
+                            
+                            <div class="separator"></div>
+
+                            <div class="instagram-pack-box" id="instagram-pack-box">
+                                <div class="instagram-pack-header">
+                                    <span><i data-lucide="instagram"></i> Pacote Instagram</span>
+                                </div>
+                                <div class="instagram-pack-body">
+                                    <div class="ig-field">
+                                        <span class="ig-label">Texto na capa (3s)</span>
+                                        <p class="ig-cover-text" id="ig-cover-text">—</p>
+                                    </div>
+                                    <div class="ig-field">
+                                        <span class="ig-label">Legenda pronta</span>
+                                        <p class="ig-caption-preview" id="ig-caption-preview">—</p>
+                                    </div>
+                                    <div class="ig-field">
+                                        <span class="ig-label">Hashtags</span>
+                                        <p class="ig-hashtags" id="ig-hashtags">—</p>
+                                    </div>
+                                    <ul class="ig-tips" id="ig-tips"></ul>
+                                </div>
+                            </div>
+                            
+                            <div class="separator"></div>
+                            
+                            <!-- Mini Teleprompter / TTS Simulation -->
+                            <div class="teleprompter-box">
+                                <div class="teleprompter-header">
+                                    <span>Simulador de Locução (TTS)</span>
+                                    <button class="tts-play-btn" id="btn-play-tts" title="Ouvir Narração">
+                                        <i data-lucide="play" id="tts-icon"></i>
+                                    </button>
+                                </div>
+                                <div class="teleprompter-body" id="teleprompter-text">
+                                    Selecione o roteiro e clique no Play para escutar e ensaiar a locução.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Script Timeline -->
+                    <div class="script-timeline-card glass">
+                        <div class="card-header border-none">
+                            <h2 id="script-title">Título do Roteiro</h2>
+                        </div>
+                        <div class="timeline" id="script-timeline-content">
+                            <!-- Dynamic timeline items loaded by JS -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB: DADOS SEM FILTRO (DIAGNÓSTICO TÉCNICO) -->
+            <section id="tab-sem-filtro" class="tab-content animate-fade-in">
+                    <!-- Official Bases Specification Bar -->
+                    <div class="bases-spec-bar">
+                        <div class="base-spec-item">
+                            <i data-lucide="database" class="cyan"></i>
+                            <div class="base-spec-text">
+                                <h4>PDAD Ampliada 2024</h4>
+                                <p>Pesquisa domiciliar pelo IPEDF/Codeplan com amostra nas 35 RAs, totalizando 18.130 domicílios analisados.</p>
+                            </div>
+                        </div>
+                        <div class="base-spec-item">
+                            <i data-lucide="scale" class="rose"></i>
+                            <div class="base-spec-text">
+                                <h4>IVS-DF (Vulnerabilidade Social)</h4>
+                                <p>Mede a disparidade territorial. Variou de 0,07 (Lago Sul) a 0,75 (SCIA/Estrutural), indicando forte desigualdade.</p>
+                            </div>
+                        </div>
+                        <div class="base-spec-item">
+                            <i data-lucide="shield-alert" class="violet"></i>
+                            <div class="base-spec-text">
+                                <h4>SSP-DF 2025/2026</h4>
+                                <p>Estatísticas criminais oficiais (2º Anuário SSP-DF 2025): 208 ocorrências de homicídio, 221 vítimas e 28 feminicídios.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search & Category Filters -->
+                    <div class="technical-filters-card glass">
+                        <div class="search-box">
+                            <i data-lucide="search" class="search-icon"></i>
+                            <input type="text" id="sem-filtro-search" placeholder="Buscar região ou problema (ex: Estrutural, esgoto, trânsito)...">
+                        </div>
+                        <div class="filter-btn-group">
+                            <button class="filter-pill active" data-filter="todos">Todos os Dados</button>
+                            <button class="filter-pill" data-filter="macroscopico">Matriz Geral (DF)</button>
+                            <button class="filter-pill" data-filter="temas">Eixos Temáticos</button>
+                            <button class="filter-pill" data-filter="blocos">Classificação por Blocos</button>
+                            <button class="filter-pill" data-filter="adicionais">Regiões Adicionais</button>
+                        </div>
+                    </div>
+
+                    <!-- Section: Macro Diagnósticos do DF -->
+                    <div class="macro-diagnosticos-grid">
+                        <div class="technical-card glass accent-cyan" data-search="macrocefalia urbana monocentrica centralizacao empregos mobilidade pendular br-020 eixo norte leste sul oeste metro saturação fcdf">
+                            <div class="tech-card-header">
+                                <div class="tech-icon-wrapper cyan">
+                                    <i data-lucide="git-merge"></i>
+                                </div>
+                                <h3>Matriz Monocêntrica & Mobilidade</h3>
+                            </div>
+                            <div class="tech-card-body">
+                                <p><strong>Raiz do Problema:</strong> Macrocefalia Urbana Monocêntrica. Mais de 70% dos postos de trabalho formais do DF estão concentrados no Plano Piloto, enquanto menos de 10% da população reside nele.</p>
+                                <p><strong>Impacto Viário:</strong> A migração pendular diária força o deslocamento em massa. O Eixo Norte/Leste (Planaltina, Sobradinho, São Sebastião) depende da BR-020 (saturada e sem BRT pleno) e de saídas afuniladas. O Eixo Sul-Oeste conta com o Metrô, mas este opera no limite de tração elétrica e sinalização, inviabilizando novos trens no pico.</p>
+                            </div>
+                        </div>
+
+                        <div class="technical-card glass accent-rose" data-search="pressao ride sus entorno goias minas gerais hospitais gama santa maria ceilandia uva hrc hrt pacto federativo uti neonatal">
+                            <div class="tech-card-header">
+                                <div class="tech-icon-wrapper rose">
+                                    <i data-lucide="heart-pulse"></i>
+                                </div>
+                                <h3>Pressão da RIDE no SUS-DF</h3>
+                            </div>
+                            <div class="tech-card-body">
+                                <p><strong>Raiz do Problema:</strong> Falta de rede de saúde estruturada e baixa arrecadação nos 33 municípios de GO e MG no entorno (1,2 milhão de pessoas), sobrecarregando o SUS do Distrito Federal.</p>
+                                <p><strong>Impacto Clínico:</strong> Hospitais do Gama, Santa Maria e Ceilândia prestam entre 25% e 30% de seus atendimentos emergenciais (UTIs neonatais e ortopedia/trauma) a não-residentes. As verbas do SUS são repassadas com base apenas na população residente oficial, estrangulando o orçamento do DF.</p>
+                            </div>
+                        </div>
+
+                        <div class="technical-card glass accent-violet" data-search="desigualdade de renda indice de gini terracap grilagem de terras ocupacao irregular sol nascente loteamento vicente pires 26 de setembro fundos constitucional fcdf">
+                            <div class="tech-card-header">
+                                <div class="tech-icon-wrapper violet">
+                                    <i data-lucide="alert-octagon"></i>
+                                </div>
+                                <h3>Desequilíbrio de Renda & Terras</h3>
+                            </div>
+                            <div class="tech-card-body">
+                                <p><strong>Desigualdade e Terracap:</strong> O DF possui o maior Índice de Gini do país (renda domiciliar no Lago Sul chega a ser 10x maior que na Estrutural). Sendo a Terracap dona da maioria das terras, a morosidade em criar moradia popular fomentou a grilagem e a expansão ilegal.</p>
+                                <p><strong>Segurança & Custos:</strong> A criminalidade violenta concentra-se em áreas de alta vulnerabilidade juvenil. O Fundo Constitucional (FCDF) provê polícia equipada, mas a segurança patina na exclusão social periférica. O Estado gasta mais em infraestrutura corretiva posterior do que gastaria planejando bairros do zero.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Eixos Temáticos de Criticidade -->
+                    <div class="eixos-tematicos-section">
+                        <div class="section-title">
+                            <h2>Eixos Temáticos (Problemas Reais do DF)</h2>
+                            <p>Mapeamento de deficiências crônicas de infraestrutura, renda, habitação, saúde, transporte e segurança.</p>
+                        </div>
+                        
+                        <div class="themes-grid">
+                            <!-- Theme A -->
+                            <div class="technical-card glass text-card" data-search="desigualdade social renda territorial lago sul norte plano piloto scia estrutural sol nascente por do sol fercal paranoa itapoa ivs-df pdad 815,85 845,62 959,90 1.059,70">
+                                <div class="card-header border-none">
+                                    <span class="card-tag rose">EIXO A</span>
+                                    <h3>Desigualdade Social & Renda</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>O maior problema estrutural do DF é a desigualdade territorial. Enquanto Lago Sul, Lago Norte e Plano Piloto concentram as maiores rendas, as menores estão nas periferias.</p>
+                                    <div class="technical-item">
+                                        <h4>Renda Domiciliar Per Capita (Dados Reais):</h4>
+                                        <p>• <strong>SCIA/Estrutural:</strong> R$ 815,85 / mês (Menor do DF)<br>
+                                           • <strong>Sol Nascente/Pôr do Sol:</strong> R$ 845,62 / mês<br>
+                                           • <strong>Fercal:</strong> R$ 959,90 / mês<br>
+                                           • <strong>Paranoá:</strong> R$ 1.059,70 / mês</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Disparidade Territorial (IVS-DF 2021):</h4>
+                                        <p>O Índice de Vulnerabilidade Social variou do patamar mínimo de <strong>0,07</strong> no Lago Sul ao extremo de <strong>0,75</strong> no SCIA/Estrutural. As três RAs mais vulneráveis continuam sendo SCIA/Estrutural, Sol Nascente/Pôr do Sol e Fercal.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme B -->
+                            <div class="technical-card glass text-card" data-search="infraestrutura urbana alagamento entulho esgoto calcadas drenagem pdad-a 2024 asfalto iluminação sol nascente estrutural fercal itapoa paranoa sao sebastiao ceilandia samambaia">
+                                <div class="card-header border-none">
+                                    <span class="card-tag cyan">EIXO B</span>
+                                    <h3>Infraestrutura Urbana & Saneamento</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>Os dados da PDAD-A 2024 mostram que o maior problema não é a ausência absoluta de redes, mas sim a profunda desigualdade de manutenção e qualidade entre os territórios.</p>
+                                    <div class="technical-item">
+                                        <h4>Problemas Percebidos nos Domicílios:</h4>
+                                        <p>• <strong>Descarte inadequado de entulho:</strong> 39,3% dos moradores relataram nas proximidades.<br>
+                                           • <strong>Ruas alagadas em caso de chuva:</strong> 31,6% de incidência geral.<br>
+                                           • <strong>Esgoto a céu aberto:</strong> 10,9% dos domicílios afetados.</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Gargalos de Cobertura Urbana:</h4>
+                                        <p>Embora a média de asfalto seja de 91,5% e iluminação 91,1%, a drenagem pluvial nas proximidades cai para <strong>75,3%</strong> e calçadas para <strong>75,9%</strong>, agravando processos erosivos no Sol Nascente, entulho na Estrutural e isolamento físico na Fercal.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme C -->
+                            <div class="technical-card glass text-card" data-search="habitacao regularizacao urbana deficit habitacional seduh ipedf pdot interesse social brazlandia itapoa samambaia santa maria sol nascente ceilandia taguatinga epia w3 norte sul sig">
+                                <div class="card-header border-none">
+                                    <span class="card-tag yellow">EIXO C</span>
+                                    <h3>Habitação & Regularização Urbana</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>O Distrito Federal apresenta um déficit habitacional superior a <strong>100 mil pessoas</strong>, concentrado nas classes de baixa renda e áreas informais.</p>
+                                    <div class="technical-item">
+                                        <h4>Fator de Segregação Espacial:</h4>
+                                        <p>O problema habitacional não reside apenas na escassez física de moradia, mas na <strong>localização das habitações populares</strong>, que são empurradas para as bordas do DF, distantes dos postos de trabalho e dos eixos rápidos de transporte.</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Previsão de Novas Áreas (PDOT/SEDUH):</h4>
+                                        <p>Zoneamento inclusivo e Habitação de Interesse Social (HIS) projetados para Brazlândia, Itapoã, Samambaia, Santa Maria e Sol Nascente/Pôr do Sol, com reordenação em centralidades como Taguatinga, W3, SIG e EPIA.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme D -->
+                            <div class="technical-card glass text-card" data-search="saude atendimento concentrado ubs centralizacao plano piloto emergencias ceilandia samambaia planaltina sol nascente paranoa itapoa sao sebastiao fercal estrutural">
+                                <div class="card-header border-none">
+                                    <span class="card-tag violet">EIXO D</span>
+                                    <h3>Saúde: Centralização & Pressão</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>O sistema de saúde demonstra grande dependência de equipamentos centrais e gargalos no atendimento da atenção básica.</p>
+                                    <div class="technical-item">
+                                        <h4>Indicadores de Utilização (PDAD-A 2024):</h4>
+                                        <p>• <strong>Uso de serviços de saúde:</strong> 55% dos moradores utilizaram nos últimos 12 meses.<br>
+                                           • <strong>Perfil de atendimento:</strong> 95% fizeram consultas preventivas e 53,4% recorreram a emergências.<br>
+                                           • <strong>Centralização no Plano Piloto:</strong> Concentra <strong>27,8%</strong> de todos os atendimentos do DF.</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Atenção Primária:</h4>
+                                        <p>O DF conta com 181 UBSs, que realizaram mais de 2,1 milhões de atendimentos no primeiro semestre de 2025. RAs como Ceilândia, Samambaia e Planaltina sofrem com altíssima densidade populacional e filas em UPAs.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme E -->
+                            <div class="technical-card glass text-card" data-search="transporte mobilidade deslocamento plano piloto automovel carro onibus terminais brt metro ceilandia samambaia recanto das emas santa maria gama planaltina sobradinho itapoa paranoa sao sebastiao">
+                                <div class="card-header border-none">
+                                    <span class="card-tag emerald">EIXO E</span>
+                                    <h3>Transporte & Mobilidade Coletiva</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>O modelo urbano do DF induz a migração pendular diária, estrangulando as conexões viárias das regiões administrativas.</p>
+                                    <div class="technical-item">
+                                        <h4>Foco no Plano Piloto:</h4>
+                                        <p>O Plano Piloto concentra <strong>34,4%</strong> dos postos de trabalho dos moradores ocupados do DF. O principal modal de deslocamento casa-trabalho continua sendo o automóvel individual (43,6%).</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Infraestrutura Viária Geral:</h4>
+                                        <p>A rede pública conta com 5 bacias de ônibus, 33 terminais rodoviários, 11 estações de BRT e cerca de 42 km de metrô. A dependência do automóvel e a distância das RAs (Planaltina, Sobradinho, São Sebastião, Recanto das Emas) geram tempos de trânsito extremos.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme F -->
+                            <div class="technical-card glass text-card" data-search="seguranca publica homicidios feminicidios ssp-df anuario 2025 roubos pedestres iluminacao jardim botanico riacho fundo candangolandia lago sul park way sudoeste nucleo bandeirante planaltina ceilandia">
+                                <div class="card-header border-none">
+                                    <span class="card-tag rose">EIXO F</span>
+                                    <h3>Segurança Pública & Estatísticas</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p>Indicadores criminais de homicídios e crimes patrimoniais mostram que a criminalidade possui padrões geográficos claros no DF.</p>
+                                    <div class="technical-item">
+                                        <h4>Dados de Crimes Violentos (SSP-DF / 2º Anuário 2025):</h4>
+                                        <p>Registradas <strong>208 ocorrências</strong> de homicídio no DF em 2025 (estável ante 2024), com <strong>221 vítimas</strong> (+4,7% ante 211). Ceilândia concentrou o maior número de vítimas (29). Foram <strong>28 feminicídios</strong> (+27% ante 2022 casos).</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>RAs sem ocorrência de homicídio em 2025 (monitoramento SSP-DF):</h4>
+                                        <p>Jardim Botânico, Riacho Fundo, Candangolândia, Lago Sul, Park Way e Sudoeste/Octogonal. <em>Nota:</em> um comunicado da SSP também citou Núcleo Bandeirante, mas o Anuário registrou <strong>2 feminicídios</strong> na RA — por isso ela não entra nesta lista.</p>
+                                    </div>
+                                    <div class="technical-item">
+                                        <h4>Roubos a Pedestres:</h4>
+                                        <p>Redução geral de <strong>9,1%</strong> no 1º semestre de 2025 (5.518 casos contra 6.022 em 2024). Reduções notáveis no Plano Piloto (-31,8%), Taguatinga (-28,2%), Samambaia (-13,7%), Planaltina (-12%) e Ceilândia (-6,7%).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Classificação por Blocos -->
+                    <div class="blocks-section">
+                        <div class="section-title">
+                            <h2>Classificação Prioritária por Blocos</h2>
+                            <p>Agrupamento estratégico de Regiões Administrativas com base em vulnerabilidades comuns para tomada de decisão.</p>
+                        </div>
+                        
+                        <div class="blocks-grid">
+                            <!-- Bloco 1 -->
+                            <div class="technical-card glass block-card b1" data-search="bloco 1 maior vulnerabilidade social scia estrutural sol nascente por do sol fercal itapoa paranoa renda baixa saneamento entulho drenagem acesso">
+                                <h3>Bloco 1: Alta Vulnerabilidade Social</h3>
+                                <div class="block-list">
+                                    <div class="block-list-item">
+                                        <span class="ra-name">SCIA / Estrutural</span>
+                                        <span class="ra-problem">IVS 0.75, Renda Baixa, Saneamento</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Sol Nascente / Pôr do Sol</span>
+                                        <span class="ra-problem">Drenagem, Ocupação, Asfalto</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Fercal</span>
+                                        <span class="ra-problem">Renda R$ 959, Isolamento</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Itapoã</span>
+                                        <span class="ra-problem">Crescimento Urbano, Serviços</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Paranoá</span>
+                                        <span class="ra-problem">Renda Baixa, Mobilidade, Saúde</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco 2 -->
+                            <div class="technical-card glass block-card b2" data-search="bloco 2 RAs populosas grande impacto social ceilandia samambaia planaltina taguatinga gama saude mobilidade segurança centralidade">
+                                <h3>Bloco 2: Populosas / Impacto Social</h3>
+                                <div class="block-list">
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Ceilândia</span>
+                                        <span class="ra-problem">Escala, Saúde, Mobilidade, Segurança</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Samambaia</span>
+                                        <span class="ra-problem">Habitação, Mobilidade, Creches</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Planaltina</span>
+                                        <span class="ra-problem">Distância do Centro, BR-020, Saúde</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Taguatinga</span>
+                                        <span class="ra-problem">Trânsito, Comércio, Ordenamento</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Gama</span>
+                                        <span class="ra-problem">Pressão RIDE, Saúde, Manutenção</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco 3 -->
+                            <div class="technical-card glass block-card b3" data-search="bloco 3 RAs em expansao urbana sao sebastiao santa maria recanto das emas arapoanga brazlandia infraestrutura transporte servicos">
+                                <h3>Bloco 3: Eixos de Expansão Urbana</h3>
+                                <div class="block-list">
+                                    <div class="block-list-item">
+                                        <span class="ra-name">São Sebastião</span>
+                                        <span class="ra-problem">Gargalo DF-473, Infraestrutura</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Santa Maria</span>
+                                        <span class="ra-problem">Creches, Transporte, Saneamento</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Recanto das Emas</span>
+                                        <span class="ra-problem">Segurança, Iluminação, Serviços</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Arapoanga</span>
+                                        <span class="ra-problem">Estruturação Recente, Vias</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Brazlândia</span>
+                                        <span class="ra-problem">Distância, Acesso, Serviços</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Bloco 4 -->
+                            <div class="technical-card glass block-card b4" data-search="bloco 4 RAs de renda alta problemas especificos plano piloto lago sul lago norte sudoeste octogonal aguas claras trânsito estacionamento verticalizacao">
+                                <h3>Bloco 4: Renda Alta / Problemas Físicos</h3>
+                                <div class="block-list">
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Plano Piloto</span>
+                                        <span class="ra-problem">Pressão SUS, Trânsito, Pop. Rua</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Lago Sul</span>
+                                        <span class="ra-problem">Desigualdade, Pontes, Furtos</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Lago Norte</span>
+                                        <span class="ra-problem">Acesso, Mobilidade, Meio Ambiente</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Sudoeste / Octogonal</span>
+                                        <span class="ra-problem">Trânsito, Vagas Comerciais, EPIA</span>
+                                    </div>
+                                    <div class="block-list-item">
+                                        <span class="ra-name">Águas Claras</span>
+                                        <span class="ra-problem">Adensamento, Gargalos EPTG, Metrô</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Regiões Consolidadas e de Expansão (Mapeamento Completo) -->
+                    <div class="regioes-adicionais-section">
+                        <div class="section-title">
+                            <h2>Regiões Consolidadas & Áreas de Expansão</h2>
+                            <p>Mapeamento direto e sem filtros das demandas técnicas específicas das demais RAs do DF.</p>
+                        </div>
+                        
+                        <div class="additional-ras-grid">
+                            <!-- Sudoeste -->
+                            <div class="technical-card glass" data-search="sudoeste mobilidade transito estacionamento vagas blocos comercial epia calcadas acessibilidade arborizacao podas seguranca furtos roubos comerciais">
+                                <div class="card-header border-none">
+                                    <h3>Sudoeste</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mobilidade:</strong> Saturação severa das vias locais nos horários de pico. Disputa contínua por vagas de estacionamento no comércio e conflitos entre tráfego de passagem e fluxo residencial. Gargalos crônicos nos acessos para a EPIA.</p>
+                                    <p><strong>Infraestrutura:</strong> Demanda por readequação de acessibilidade em calçadas antigas, sinalização viária deficitária e queixas recorrentes sobre podas de árvores de grande porte e drenagem localizada em episódios de chuvas torrenciais.</p>
+                                    <p><strong>Segurança:</strong> Ocorrência recorrente de crimes contra o patrimônio (furto de veículos e arrombamentos em estacionamentos comerciais).</p>
+                                </div>
+                            </div>
+
+                            <!-- Octogonal -->
+                            <div class="technical-card glass" data-search="octogonal mobilidade transito estacionamento vias estruturais calcadas iluminacao passagens noturna">
+                                <div class="card-header border-none">
+                                    <h3>Setor Octogonal</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mobilidade:</strong> Afunilamento viário crônico nos horários de pico nos acessos às principais vias estruturais limítrofes. Déficit de vagas de estacionamento para moradores e visitantes nas áreas externas.</p>
+                                    <p><strong>Infraestrutura:</strong> Desgaste do pavimento em vias internas de condomínios, calçadas danificadas e demanda por iluminação eficiente em eixos de circulação de pedestres à noite.</p>
+                                </div>
+                            </div>
+
+                            <!-- Cruzeiro -->
+                            <div class="technical-card glass" data-search="cruzeiro mobilidade transito atalhos conflitos pedestres carros calcadas drenagem iluminacao seguranca paradas comecio eixos">
+                                <div class="card-header border-none">
+                                    <h3>Cruzeiro</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mobilidade:</strong> Eixo utilizado de forma contínua como "atalho" de passagem entre grandes rodovias, gerando tráfego excessivo. Conflitos constantes entre veículos e pedestres nas travessias comerciais.</p>
+                                    <p><strong>Infraestrutura:</strong> Infraestrutura urbana antiga requerendo manutenção contínua de calçadas, drenagem fluvial pontual obsoleta e reforço na iluminação pública de vielas.</p>
+                                    <p><strong>Segurança:</strong> Casos de furtos a pedestres, especialmente em paradas de ônibus e eixos de menor circulação no período noturno.</p>
+                                </div>
+                            </div>
+
+                            <!-- Lago Norte -->
+                            <div class="technical-card glass" data-search="lago norte meio ambiente uso solo preservacao pressao imobiliaria apa lago paranoa bacias drenagens mobilidade carros acessos retornos pontes iluminacao chacaras">
+                                <div class="card-header border-none">
+                                    <h3>Lago Norte</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Meio Ambiente/Solo:</strong> Pressão constante de expansão imobiliária sobre áreas ambientalmente sensíveis (APAs e orla do Lago Paranoá). Necessidade de controle rígido de drenagem para mitigar assoreamento das sub-bacias.</p>
+                                    <p><strong>Mobilidade:</strong> Dependência profunda do automóvel particular. Congestionamentos concentrados nos acessos principais e retornos no início e fim do expediente.</p>
+                                    <p><strong>Infraestrutura:</strong> Demandas por manutenção de asfalto em áreas de chácaras e melhorias de iluminação em quadras residenciais de menor densidade.</p>
+                                </div>
+                            </div>
+
+                            <!-- Lago Sul -->
+                            <div class="technical-card glass" data-search="lago sul meio ambiente uso solo pressao preservacao ocupacoes seguranca furtos residencias veiculos patrulhamento ostensivo mobilidade pontes jk honestino costa silva">
+                                <div class="card-header border-none">
+                                    <h3>Lago Sul</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Meio Ambiente/Solo:</strong> Debate público focado em preservar a orla pública do Lago Paranoá, mitigando ocupações irregulares em Áreas de Preservação Permanente (APPs) e impactos ambientais correlacionados.</p>
+                                    <p><strong>Segurança:</strong> Alta incidência e preocupação com furtos a residências de alto padrão e veículos em áreas de comércio local. Pedido constante de ampliação do patrulhamento ostensivo.</p>
+                                    <p><strong>Mobilidade:</strong> Estrangulamento viário sazonal (horário de pico) concentrado nas principais pontes de ligação (JK, Costa e Silva e Honestino Guimarães).</p>
+                                </div>
+                            </div>
+
+                            <!-- Guará -->
+                            <div class="technical-card glass" data-search="guara mobilidade congestionamentos eptg epia metro integracao terminal rodoviario linhas pavimento drenagem calcadas iluminacao zeladoria praças seguranca paradas assaltos trajetos comerciais">
+                                <div class="card-header border-none">
+                                    <h3>Guará</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mobilidade:</strong> Retenções viárias diárias nos eixos de ligação com a EPTG e EPIA. Demandas de integração e acessibilidade nas estações de metrô e no terminal rodoviário.</p>
+                                    <p><strong>Infraestrutura:</strong> Desgaste asfáltico acentuado (asfalto antigo), falhas pontuais de drenagem pluvial nas quadras residenciais, calçadas desniveladas e zeladoria/iluminação de praças públicas.</p>
+                                    <p><strong>Segurança:</strong> Ocorrências de roubos e furtos a pedestres, principalmente em paradas de ônibus periféricas e rotas comerciais mal iluminadas.</p>
+                                </div>
+                            </div>
+
+                            <!-- Lúcio Costa -->
+                            <div class="technical-card glass" data-search="lucio costa mobilidade eptg eixos expressos barulho seguranca viaria contorno infraestrutura drenagem calhas calcadas">
+                                <div class="card-header border-none">
+                                    <h3>Lúcio Costa</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mobilidade:</strong> Dependência viária direta da EPTG. Reclamação dos moradores quanto ao excesso de ruído do fluxo de alta velocidade e riscos em vias de contorno.</p>
+                                    <p><strong>Infraestrutura:</strong> Demanda recorrente por melhorias na drenagem pluvial local para evitar acúmulo de água nas vias e manutenção da malha pedonal (calçadas).</p>
+                                </div>
+                            </div>
+
+                            <!-- Taquari -->
+                            <div class="technical-card glass" data-search="taquari uso solo regularizacao infraestrutura vias drenagem equipamentos ubs creches escolas transporte meio ambiente microbacias apa planalto central">
+                                <div class="card-header border-none">
+                                    <h3>Taquari</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Regularização/Infraestrutura:</strong> Incompatibilidade entre o andamento da regularização fundiária de glebas específicas e a implantação de asfalto definitivo e drenagem profunda.</p>
+                                    <p><strong>Serviços:</strong> Ausência crônica de equipamentos públicos básicos (postos de saúde/UBS, escolas públicas ou creches), forçando o deslocamento diário da população local.</p>
+                                    <p><strong>Meio Ambiente:</strong> Localização sensível requerendo controle rigoroso para evitar contaminação de microbacias integradas à APA do Planalto Central.</p>
+                                </div>
+                            </div>
+
+                            <!-- Granja do Torto -->
+                            <div class="technical-card glass" data-search="granja do torto uso solo regularizacao eventos fluxos ocupacoes infraestrutura mobilidade acessos conectividade">
+                                <div class="card-header border-none">
+                                    <h3>Granja do Torto</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Uso do Solo/Regularização:</strong> Discussões urbanísticas sobre regularização de moradias tradicionais consolidadas e conflito de zoneamento com áreas destinadas a exposições agropecuárias.</p>
+                                    <p><strong>Mobilidade/Infraestrutura:</strong> Isolamento relativo com baixa conectividade por transporte público e congestionamento localizado durante eventos de grande porte.</p>
+                                </div>
+                            </div>
+
+                            <!-- Brazlândia -->
+                            <div class="technical-card glass" data-search="brazlandia uso solo regularizacao infraestrutura distancia acesso transporte servicos agua meio ambiente">
+                                <div class="card-header border-none">
+                                    <h3>Brazlândia</h3>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Zoneamento & Distância:</strong> Situada no vetor oeste, a longa distância física do Plano Piloto gera dependência de linhas de ônibus escassas e longa duração de trajeto.</p>
+                                    <p><strong>Infraestrutura:</strong> Reclamações pontuais sobre calçadas, drenagem e asfalto em áreas de chácaras agrícolas, além de cobrança por novos postos de atendimento de saúde preventiva.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Empty State (No Results found) -->
+                    <div id="sem-filtro-no-results" class="glass" style="display: none; padding: 48px; text-align: center; color: var(--text-muted); flex-direction: column; align-items: center; justify-content: center; gap: 12px; border-left: 4px solid var(--accent-rose);">
+                        <i data-lucide="search-x" style="width: 48px; height: 48px; color: var(--accent-rose); opacity: 0.7;"></i>
+                        <h3 style="color: var(--text-main); font-size: 1.1rem;">Nenhum resultado encontrado</h3>
+                        <p style="font-size: 0.88rem;">Tente buscar com outros termos ou altere o filtro de categoria.</p>
+                    </div>
+            </section>
+
+            <!-- TAB: PAINEL TÉCNICO -->
+            <section id="tab-painel-tecnico" class="tab-content animate-fade-in">
+                <div class="painel-subtabs glass">
+                    <button class="subtab-btn active" data-subtab="diagnostico">
+                        <i data-lucide="clipboard-list"></i> Diagnóstico Institucional
+                    </button>
+                    <button class="subtab-btn" data-subtab="slides">
+                        <i data-lucide="presentation"></i> Slides de Apresentação
+                    </button>
+                </div>
+
+                <div id="subtab-diagnostico" class="subtab-content active">
+
+                <!-- TOP KPI STATS -->
+                <div class="pt-kpi-row">
+                    <div class="pt-kpi glass">
+                        <div class="pt-kpi-icon cyan"><i data-lucide="users"></i></div>
+                        <div class="pt-kpi-info">
+                            <span class="pt-kpi-value">18.130</span>
+                            <span class="pt-kpi-label">Domicílios pesquisados (PDAD 2024)</span>
+                        </div>
+                    </div>
+                    <div class="pt-kpi glass">
+                        <div class="pt-kpi-icon rose"><i data-lucide="scale"></i></div>
+                        <div class="pt-kpi-info">
+                            <span class="pt-kpi-value">0,07 → 0,75</span>
+                            <span class="pt-kpi-label">IVS-DF: Lago Sul vs SCIA/Estrutural</span>
+                        </div>
+                    </div>
+                    <div class="pt-kpi glass">
+                        <div class="pt-kpi-icon amber"><i data-lucide="shield-alert"></i></div>
+                        <div class="pt-kpi-info">
+                            <span class="pt-kpi-value">208</span>
+                            <span class="pt-kpi-label">Homicídios registrados em 2025 (SSP-DF)</span>
+                        </div>
+                    </div>
+                    <div class="pt-kpi glass">
+                        <div class="pt-kpi-icon violet"><i data-lucide="home"></i></div>
+                        <div class="pt-kpi-info">
+                            <span class="pt-kpi-value">+100 mil</span>
+                            <span class="pt-kpi-label">Déficit habitacional no DF</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BASES DE DADOS UTILIZADAS -->
+                <div class="pt-sources-bar glass">
+                    <div class="pt-source-badge">
+                        <i data-lucide="database" class="cyan"></i>
+                        <div><strong>PDAD Ampliada 2024</strong><span>IPEDF/Codeplan — 35 RAs, 18.130 domicílios</span></div>
+                    </div>
+                    <div class="pt-source-badge">
+                        <i data-lucide="scale" class="rose"></i>
+                        <div><strong>IVS-DF</strong><span>Vulnerabilidade Social — 0,07 a 0,75</span></div>
+                    </div>
+                    <div class="pt-source-badge">
+                        <i data-lucide="shield-alert" class="violet"></i>
+                        <div><strong>SSP-DF 2025/2026</strong><span>Homicídios, roubos e criminalidade territorial</span></div>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- SEÇÃO: EIXOS TEMÁTICOS — PROBLEMAS REAIS DO DF -->
+                <!-- ============================================= -->
+                <div class="pt-section-header">
+                    <h2><i data-lucide="target" class="cyan"></i> Problemas Reais do DF por Eixo Temático</h2>
+                    <p>Diagnóstico baseado em dados oficiais com indicadores reais para cada eixo de análise.</p>
+                </div>
+
+                <div class="pt-eixos-grid">
+
+                    <!-- EIXO A — Desigualdade -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag rose">EIXO A</span>
+                            <h3>Desigualdade Social & Renda</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">O maior problema estrutural do DF é a <strong>desigualdade territorial</strong>. Enquanto Lago Sul, Lago Norte e Plano Piloto concentram as maiores rendas, as menores estão nas periferias.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="bar-chart-3"></i> Renda Per Capita (IPEDF)</h4>
+                                <div class="pt-data-bars">
+                                    <div class="pt-bar-item"><span class="pt-bar-label">SCIA/Estrutural</span><span class="pt-bar-value critical">R$ 815,85</span><div class="pt-bar-track"><div class="pt-bar-fill rose" style="width: 16%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Sol Nascente/Pôr do Sol</span><span class="pt-bar-value critical">R$ 845,62</span><div class="pt-bar-track"><div class="pt-bar-fill rose" style="width: 17%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Fercal</span><span class="pt-bar-value high">R$ 959,90</span><div class="pt-bar-track"><div class="pt-bar-fill amber" style="width: 19%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Paranoá</span><span class="pt-bar-value high">R$ 1.059,70</span><div class="pt-bar-track"><div class="pt-bar-fill amber" style="width: 21%;"></div></div></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="alert-triangle"></i> RAs Críticas para Priorização</h4>
+                                <table class="pt-mini-table">
+                                    <thead><tr><th>#</th><th>Região Administrativa</th><th>Problema Central</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>1</td><td><strong>SCIA/Estrutural</strong></td><td>Maior vulnerabilidade, renda baixa, infraestrutura frágil</td></tr>
+                                        <tr><td>2</td><td><strong>Sol Nascente/Pôr do Sol</strong></td><td>Baixa renda, pressão habitacional, serviços</td></tr>
+                                        <tr><td>3</td><td><strong>Fercal</strong></td><td>Vulnerabilidade social, isolamento relativo</td></tr>
+                                        <tr><td>4</td><td><strong>Paranoá</strong></td><td>Baixa renda e demanda por serviços públicos</td></tr>
+                                        <tr><td>5</td><td><strong>Itapoã</strong></td><td>Vulnerabilidade social e pressão urbana</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="pt-footnote">As três RAs mais vulneráveis do DF permaneceram SCIA/Estrutural, Sol Nascente/Pôr do Sol e Fercal entre 2018 e 2021.</p>
+                        </div>
+                    </div>
+
+                    <!-- EIXO B — Infraestrutura -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag cyan">EIXO B</span>
+                            <h3>Infraestrutura Urbana & Saneamento</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">O problema não é ausência total de infraestrutura, mas <strong>desigualdade de qualidade e manutenção</strong> por território.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="bar-chart-3"></i> Problemas nos Domicílios (PDAD-A 2024)</h4>
+                                <div class="pt-stat-pills">
+                                    <div class="pt-stat-pill rose"><span class="pt-pill-val">39,3%</span><span class="pt-pill-text">Entulho descartado irregularmente</span></div>
+                                    <div class="pt-stat-pill amber"><span class="pt-pill-val">31,6%</span><span class="pt-pill-text">Ruas alagadas em dias de chuva</span></div>
+                                    <div class="pt-stat-pill violet"><span class="pt-pill-val">10,9%</span><span class="pt-pill-text">Esgoto a céu aberto</span></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="construction"></i> Cobertura de Infraestrutura</h4>
+                                <div class="pt-data-bars">
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Asfalto</span><span class="pt-bar-value">91,5%</span><div class="pt-bar-track"><div class="pt-bar-fill emerald" style="width: 91.5%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Iluminação</span><span class="pt-bar-value">91,1%</span><div class="pt-bar-track"><div class="pt-bar-fill emerald" style="width: 91.1%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Calçada</span><span class="pt-bar-value high">75,9%</span><div class="pt-bar-track"><div class="pt-bar-fill amber" style="width: 75.9%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Drenagem pluvial</span><span class="pt-bar-value high">75,3%</span><div class="pt-bar-track"><div class="pt-bar-fill amber" style="width: 75.3%;"></div></div></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="map-pin"></i> Regiões para Destaque</h4>
+                                <table class="pt-mini-table">
+                                    <thead><tr><th>Região</th><th>Problema Principal</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Sol Nascente</strong></td><td>Drenagem, pavimentação, regularização, equipamentos</td></tr>
+                                        <tr><td><strong>Estrutural</strong></td><td>Entulho, saneamento, vulnerabilidade urbana</td></tr>
+                                        <tr><td><strong>Fercal</strong></td><td>Acesso, infraestrutura urbana e serviços</td></tr>
+                                        <tr><td><strong>Itapoã / Paranoá</strong></td><td>Pressão urbana e serviços públicos</td></tr>
+                                        <tr><td><strong>São Sebastião</strong></td><td>Crescimento urbano e mobilidade</td></tr>
+                                        <tr><td><strong>Ceilândia / Samambaia</strong></td><td>Escala populacional, manutenção e segurança</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EIXO C — Habitação -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag amber">EIXO C</span>
+                            <h3>Habitação & Regularização Urbana</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">O DF tem déficit habitacional superior a <strong>100 mil pessoas</strong> (Seduh/IPEDF). A revisão do PDOT trata moradia como eixo central para reduzir desigualdade.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="building-2"></i> Novas Áreas Habitacionais (PDOT/SEDUH)</h4>
+                                <div class="pt-tag-cloud">
+                                    <span class="pt-tag">Brazlândia</span>
+                                    <span class="pt-tag">Itapoã</span>
+                                    <span class="pt-tag">Samambaia</span>
+                                    <span class="pt-tag">Santa Maria</span>
+                                    <span class="pt-tag">Sol Nascente/Pôr do Sol</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="layout-grid"></i> Zoneamento Inclusivo Proposto</h4>
+                                <div class="pt-tag-cloud muted">
+                                    <span class="pt-tag">Ceilândia</span>
+                                    <span class="pt-tag">Taguatinga</span>
+                                    <span class="pt-tag">EPIA</span>
+                                    <span class="pt-tag">Pistão Sul</span>
+                                    <span class="pt-tag">W3 Norte/Sul</span>
+                                    <span class="pt-tag">SIG</span>
+                                    <span class="pt-tag">Samambaia</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-callout amber">
+                                <i data-lucide="megaphone"></i>
+                                <p><strong>Mensagem-chave:</strong> O problema habitacional do DF não está apenas na falta de moradia, mas na <strong>localização das moradias populares longe dos empregos</strong>, dos serviços e dos eixos de transporte.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EIXO D — Saúde -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag violet">EIXO D</span>
+                            <h3>Saúde: Centralização & Pressão</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">O sistema de saúde demonstra <strong>grande dependência de equipamentos centrais</strong> e gargalos no atendimento de atenção básica.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="activity"></i> Indicadores (PDAD-A 2024)</h4>
+                                <div class="pt-stat-pills">
+                                    <div class="pt-stat-pill violet"><span class="pt-pill-val">55%</span><span class="pt-pill-text">Usaram serviço de saúde nos últimos 12 meses</span></div>
+                                    <div class="pt-stat-pill rose"><span class="pt-pill-val">53,4%</span><span class="pt-pill-text">Recorreram a atendimento de emergência</span></div>
+                                    <div class="pt-stat-pill amber"><span class="pt-pill-val">27,8%</span><span class="pt-pill-text">Atendimentos concentrados no Plano Piloto</span></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="hospital"></i> Atenção Primária</h4>
+                                <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.65;">O DF conta com <strong style="color: var(--text-main);">181 UBSs</strong> que realizaram mais de <strong style="color: var(--text-main);">2,1 milhões de atendimentos</strong> no 1º semestre de 2025, sendo 302,9 mil de saúde bucal.</p>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="map-pin"></i> Regiões com Fala Forte</h4>
+                                <table class="pt-mini-table">
+                                    <thead><tr><th>Região</th><th>Ponto de Destaque</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Ceilândia / Samambaia / Planaltina</strong></td><td>Grande população e alta pressão por atendimento</td></tr>
+                                        <tr><td><strong>Sol Nascente/Pôr do Sol</strong></td><td>Demanda social crescente</td></tr>
+                                        <tr><td><strong>Paranoá / Itapoã / São Sebastião</strong></td><td>Necessidade de descentralização</td></tr>
+                                        <tr><td><strong>Fercal</strong></td><td>Dificuldade de acesso territorial</td></tr>
+                                        <tr><td><strong>Estrutural</strong></td><td>Vulnerabilidade social + saúde preventiva</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EIXO E — Transporte -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag emerald">EIXO E</span>
+                            <h3>Transporte & Mobilidade</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">O DF ainda é muito dependente do <strong>deslocamento para o Plano Piloto</strong>. Muita gente mora longe dos empregos e perde tempo no trânsito diário.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="bar-chart-3"></i> Dados do Deslocamento (PDAD-A 2024)</h4>
+                                <div class="pt-stat-pills">
+                                    <div class="pt-stat-pill cyan"><span class="pt-pill-val">34,4%</span><span class="pt-pill-text">Trabalham no Plano Piloto</span></div>
+                                    <div class="pt-stat-pill amber"><span class="pt-pill-val">43,6%</span><span class="pt-pill-text">Usam automóvel para trabalhar</span></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="train-front"></i> Infraestrutura do Sistema Público</h4>
+                                <div class="pt-infra-grid">
+                                    <div class="pt-infra-item"><span class="pt-infra-num">5</span><span>Bacias de ônibus</span></div>
+                                    <div class="pt-infra-item"><span class="pt-infra-num">33</span><span>Terminais rodoviários</span></div>
+                                    <div class="pt-infra-item"><span class="pt-infra-num">11</span><span>Estações de BRT</span></div>
+                                    <div class="pt-infra-item"><span class="pt-infra-num">42 km</span><span>de Metrô</span></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="map-pin"></i> RAs com Maior Pressão</h4>
+                                <div class="pt-tag-cloud">
+                                    <span class="pt-tag">Ceilândia</span>
+                                    <span class="pt-tag">Samambaia</span>
+                                    <span class="pt-tag">Recanto das Emas</span>
+                                    <span class="pt-tag">Santa Maria</span>
+                                    <span class="pt-tag">Gama</span>
+                                    <span class="pt-tag">Planaltina</span>
+                                    <span class="pt-tag">Sobradinho</span>
+                                    <span class="pt-tag">Itapoã</span>
+                                    <span class="pt-tag">Paranoá</span>
+                                    <span class="pt-tag">São Sebastião</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- EIXO F — Segurança -->
+                    <div class="pt-eixo-card glass">
+                        <div class="pt-eixo-header">
+                            <span class="pt-eixo-tag rose">EIXO F</span>
+                            <h3>Segurança Pública</h3>
+                        </div>
+                        <div class="pt-eixo-body">
+                            <p class="pt-eixo-lead">Indicadores de crimes violentos mostram padrões geográficos claros. A segurança deve ser <strong>territorializada</strong>.</p>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="bar-chart-3"></i> Crimes Violentos (SSP-DF 2025)</h4>
+                                <div class="pt-stat-pills">
+                                    <div class="pt-stat-pill rose"><span class="pt-pill-val">208</span><span class="pt-pill-text">Ocorrências de homicídio em 2025</span></div>
+                                    <div class="pt-stat-pill amber"><span class="pt-pill-val">221</span><span class="pt-pill-text">Vítimas (+4,7%: 211 → 221)</span></div>
+                                    <div class="pt-stat-pill violet"><span class="pt-pill-val">28</span><span class="pt-pill-text">Feminicídios (+27%: 22 → 28)</span></div>
+                                    <div class="pt-stat-pill emerald"><span class="pt-pill-val">-9,1%</span><span class="pt-pill-text">Queda em roubos a pedestres (1º sem. 2025)</span></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="shield-check"></i> RAs sem Ocorrência de Homicídio em 2025</h4>
+                                <div class="pt-tag-cloud safe">
+                                    <span class="pt-tag">Jardim Botânico</span>
+                                    <span class="pt-tag">Riacho Fundo</span>
+                                    <span class="pt-tag">Candangolândia</span>
+                                    <span class="pt-tag">Lago Sul</span>
+                                    <span class="pt-tag">Park Way</span>
+                                    <span class="pt-tag">Sudoeste/Octogonal</span>
+                                </div>
+                                <p class="pt-footnote" style="margin-top: 12px;">Fonte: monitoramento SSP-DF. Ocorrências (208) ≠ vítimas (221). Núcleo Bandeirante foi retirada desta lista: o 2º Anuário registrou 2 feminicídios na RA em 2025.</p>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="alert-circle"></i> Feminicídios por RA (2025 — Anuário SSP-DF)</h4>
+                                <table class="pt-mini-table">
+                                    <thead><tr><th>Região</th><th>Vítimas</th></tr></thead>
+                                    <tbody>
+                                        <tr><td><strong>Planaltina</strong></td><td>3</td></tr>
+                                        <tr><td><strong>Núcleo Bandeirante</strong></td><td>2</td></tr>
+                                        <tr><td><strong>Itapoã, Estrutural, Sol Nascente, Taguatinga, Samambaia, Recanto das Emas, São Sebastião</strong></td><td>2 cada</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="pt-data-highlight">
+                                <h4><i data-lucide="trending-down"></i> Queda em Roubos a Pedestres</h4>
+                                <div class="pt-data-bars">
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Plano Piloto</span><span class="pt-bar-value emerald">-31,8%</span><div class="pt-bar-track"><div class="pt-bar-fill emerald" style="width: 31.8%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Taguatinga</span><span class="pt-bar-value emerald">-28,2%</span><div class="pt-bar-track"><div class="pt-bar-fill emerald" style="width: 28.2%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Samambaia</span><span class="pt-bar-value emerald">-13,7%</span><div class="pt-bar-track"><div class="pt-bar-fill cyan" style="width: 13.7%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Planaltina</span><span class="pt-bar-value emerald">-12%</span><div class="pt-bar-track"><div class="pt-bar-fill cyan" style="width: 12%;"></div></div></div>
+                                    <div class="pt-bar-item"><span class="pt-bar-label">Ceilândia</span><span class="pt-bar-value emerald">-6,7%</span><div class="pt-bar-track"><div class="pt-bar-fill cyan" style="width: 6.7%;"></div></div></div>
+                                </div>
+                            </div>
+
+                            <div class="pt-callout rose">
+                                <i data-lucide="megaphone"></i>
+                                <p>Iluminação, transporte, presença policial, urbanização e <strong>ocupação dos espaços públicos</strong> reduzem risco e aumentam a sensação de segurança. Ceilândia concentrou <strong>29 vítimas de homicídio</strong> em 2025 — a RA com maior incidência.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- SEÇÃO: CLASSIFICAÇÃO POR BLOCOS DE PRIORIDADE -->
+                <!-- ============================================= -->
+                <div class="pt-section-header">
+                    <h2><i data-lucide="layers" class="violet"></i> Classificação Prioritária por Blocos</h2>
+                    <p>Agrupamento estratégico de Regiões Administrativas para tomada de decisão territorial.</p>
+                </div>
+
+                <div class="pt-blocks-grid">
+                    <!-- BLOCO 1 -->
+                    <div class="pt-block-card glass pt-block-1">
+                        <div class="pt-block-header">
+                            <span class="pt-block-badge b1">BLOCO 1</span>
+                            <h3>Alta Vulnerabilidade Social</h3>
+                        </div>
+                        <table class="pt-mini-table">
+                            <thead><tr><th>Região</th><th>Problemas Prioritários</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>SCIA/Estrutural</strong></td><td>Vulnerabilidade, renda baixa, infraestrutura, entulho, saneamento</td></tr>
+                                <tr><td><strong>Sol Nascente/Pôr do Sol</strong></td><td>Baixa renda, habitação, drenagem, mobilidade, equipamentos</td></tr>
+                                <tr><td><strong>Fercal</strong></td><td>Renda baixa, acesso, infraestrutura, distância dos serviços</td></tr>
+                                <tr><td><strong>Itapoã</strong></td><td>Vulnerabilidade, crescimento urbano, serviços públicos</td></tr>
+                                <tr><td><strong>Paranoá</strong></td><td>Baixa renda, mobilidade, saúde e educação</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- BLOCO 2 -->
+                    <div class="pt-block-card glass pt-block-2">
+                        <div class="pt-block-header">
+                            <span class="pt-block-badge b2">BLOCO 2</span>
+                            <h3>Populosas / Impacto Social</h3>
+                        </div>
+                        <table class="pt-mini-table">
+                            <thead><tr><th>Região</th><th>Problemas Prioritários</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Ceilândia</strong></td><td>Segurança, mobilidade, saúde, manutenção, moradia</td></tr>
+                                <tr><td><strong>Samambaia</strong></td><td>Mobilidade, segurança, habitação, equipamentos</td></tr>
+                                <tr><td><strong>Planaltina</strong></td><td>Distância, saúde, mobilidade, segurança</td></tr>
+                                <tr><td><strong>Taguatinga</strong></td><td>Trânsito, centralidade comercial, segurança</td></tr>
+                                <tr><td><strong>Gama</strong></td><td>Mobilidade, saúde regional, manutenção urbana</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- BLOCO 3 -->
+                    <div class="pt-block-card glass pt-block-3">
+                        <div class="pt-block-header">
+                            <span class="pt-block-badge b3">BLOCO 3</span>
+                            <h3>Expansão Urbana</h3>
+                        </div>
+                        <table class="pt-mini-table">
+                            <thead><tr><th>Região</th><th>Problemas Prioritários</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>São Sebastião</strong></td><td>Crescimento urbano, mobilidade, infraestrutura</td></tr>
+                                <tr><td><strong>Santa Maria</strong></td><td>Habitação, transporte e equipamentos públicos</td></tr>
+                                <tr><td><strong>Recanto das Emas</strong></td><td>Mobilidade, segurança, acesso a serviços</td></tr>
+                                <tr><td><strong>Arapoanga</strong></td><td>Estruturação urbana recente</td></tr>
+                                <tr><td><strong>Brazlândia</strong></td><td>Distância, acesso, infraestrutura e serviços</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- BLOCO 4 -->
+                    <div class="pt-block-card glass pt-block-4">
+                        <div class="pt-block-header">
+                            <span class="pt-block-badge b4">BLOCO 4</span>
+                            <h3>Renda Alta / Problemas Específicos</h3>
+                        </div>
+                        <table class="pt-mini-table">
+                            <thead><tr><th>Região</th><th>Problemas Prioritários</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Plano Piloto</strong></td><td>Centralização de empregos, trânsito, pop. de rua</td></tr>
+                                <tr><td><strong>Lago Sul</strong></td><td>Desigualdade territorial, mobilidade individual</td></tr>
+                                <tr><td><strong>Lago Norte</strong></td><td>Mobilidade e acesso</td></tr>
+                                <tr><td><strong>Sudoeste/Octogonal</strong></td><td>Pressão de trânsito e serviços</td></tr>
+                                <tr><td><strong>Águas Claras</strong></td><td>Adensamento, trânsito, verticalização</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ============================================= -->
+                <!-- SEÇÃO: PROPOSTAS OBJETIVAS                    -->
+                <!-- ============================================= -->
+                <div class="pt-section-header">
+                    <h2><i data-lucide="lightbulb" class="amber"></i> Propostas Objetivas</h2>
+                    <p>Ações recomendadas baseadas nos dados para implementação territorial.</p>
+                </div>
+
+                <div class="pt-proposals-grid">
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon cyan"><i data-lucide="monitor-check"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Painel por RA</h4>
+                            <p>Criar painel integrado por RA com dados de saúde, segurança, infraestrutura, renda e transporte.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon rose"><i data-lucide="hard-hat"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Infraestrutura Prioritária</h4>
+                            <p>Priorizar drenagem, calçadas, iluminação e limpeza urbana (coleta de entulho) nas RAs do Bloco 1.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon violet"><i data-lucide="stethoscope"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Descentralizar Saúde</h4>
+                            <p>Ampliar UBSs, teleatendimento e especialidades em regiões periféricas para diminuir pressão no Plano Piloto.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon emerald"><i data-lucide="briefcase"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Descentralizar Empregos</h4>
+                            <p>Descentralizar empregos e serviços públicos para as RAs periféricas de alta densidade.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon amber"><i data-lucide="home"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Habitação Integrada</h4>
+                            <p>Integrar habitação popular com transporte e equipamentos públicos ao invés de moradia isolada.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon rose"><i data-lucide="shield"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Segurança Territorializada</h4>
+                            <p>Reforçar segurança em paradas de ônibus, áreas comerciais e trajetos escolares.</p>
+                        </div>
+                    </div>
+                    <div class="pt-proposal-item glass">
+                        <div class="pt-proposal-icon cyan"><i data-lucide="ear"></i></div>
+                        <div class="pt-proposal-text">
+                            <h4>Escuta Comunitária</h4>
+                            <p>Implantar política permanente de escuta comunitária ativa por RA para adequação de demandas em tempo real.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FRASE DE IMPACTO FINAL -->
+                <div class="pt-impact-quote glass">
+                    <i data-lucide="quote" class="pt-quote-icon"></i>
+                    <blockquote>
+                        <p>"Resolver os problemas do DF exige olhar para cada Região Administrativa como um território próprio. O DF não tem um único problema: tem <strong>problemas diferentes em territórios diferentes</strong>. A política pública precisa ser territorial, baseada em dados e focada nas regiões onde a vulnerabilidade é maior."</p>
+                    </blockquote>
+                </div>
+
+                </div><!-- /subtab-diagnostico -->
+
+                <div id="subtab-slides" class="subtab-content">
+                    <div class="roteiro-header-actions">
+                        <div class="glass flex-1 margin-none" style="padding: 16px 24px;">
+                            <h2 style="font-size: 1.25rem; color: var(--text-main);"><i data-lucide="presentation" style="color: var(--accent-cyan); vertical-align: middle; margin-right: 8px;"></i> Estrutura de Slides Técnicos</h2>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">Roteiro pronto de slides e falas objetivas para apresentação técnica da desigualdade distrital.</p>
+                        </div>
+                        <button class="btn btn-primary" id="btn-copy-deck">
+                            <i data-lucide="copy"></i> Copiar Apresentação Completa
+                        </button>
+                    </div>
+
+                    <div class="slide-deck-container">
+                        <!-- Left Side: Slides List -->
+                        <div class="slide-list-card glass">
+                            <button class="slide-item-btn active" data-slide="1">
+                                <span class="slide-number">Slide 1</span>
+                                Título do Roteiro
+                            </button>
+                            <button class="slide-item-btn" data-slide="2">
+                                <span class="slide-number">Slide 2</span>
+                                Desigualdade Territorial
+                            </button>
+                            <button class="slide-item-btn" data-slide="3">
+                                <span class="slide-number">Slide 3</span>
+                                As RAs mais Vulneráveis
+                            </button>
+                            <button class="slide-item-btn" data-slide="4">
+                                <span class="slide-number">Slide 4</span>
+                                Infraestrutura Urbana
+                            </button>
+                            <button class="slide-item-btn" data-slide="5">
+                                <span class="slide-number">Slide 5</span>
+                                Déficit Habitacional
+                            </button>
+                            <button class="slide-item-btn" data-slide="6">
+                                <span class="slide-number">Slide 6</span>
+                                Saúde & Centralização
+                            </button>
+                            <button class="slide-item-btn" data-slide="7">
+                                <span class="slide-number">Slide 7</span>
+                                Mobilidade & Deslocamento
+                            </button>
+                            <button class="slide-item-btn" data-slide="8">
+                                <span class="slide-number">Slide 8</span>
+                                Segurança Pública
+                            </button>
+                            <button class="slide-item-btn" data-slide="9">
+                                <span class="slide-number">Slide 9</span>
+                                Mapa de Prioridades
+                            </button>
+                            <button class="slide-item-btn" data-slide="10">
+                                <span class="slide-number">Slide 10</span>
+                                Propostas Objetivas
+                            </button>
+                            <button class="slide-item-btn" data-slide="11">
+                                <span class="slide-number">Slide 11</span>
+                                Conclusão & Fechamento
+                            </button>
+                        </div>
+
+                        <!-- Right Side: Slide Details Preview -->
+                        <div class="slide-preview-card glass">
+                            <div class="slide-preview-header">
+                                <h2 id="slide-preview-title">Slide Title</h2>
+                                <button class="btn btn-secondary btn-sm" id="btn-copy-slide">
+                                    <i data-lucide="copy"></i> Copiar Slide
+                                </button>
+                            </div>
+                            <div class="slide-preview-body">
+                                <ul class="slide-bullets" id="slide-preview-bullets">
+                                    <!-- Bullets dynamically loaded -->
+                                </ul>
+                                <div class="slide-speech-box">
+                                    <h4><i data-lucide="mic"></i> Fala Sugerida (Speech)</h4>
+                                    <p id="slide-preview-speech">Speech loaded dynamically...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /subtab-slides -->
+            </section>
+
+            <!-- TAB: PAINEL CURADORIAS -->
+            <section id="tab-curadorias" class="tab-content animate-fade-in">
+                <div class="cur-header glass">
+                    <div class="cur-header-text">
+                        <h2><i data-lucide="badge-check"></i> Painel Curadorias</h2>
+                        <p>Síntese editorial com dados <strong>conferidos</strong> contra fontes oficiais (IPEDF/PDAD-A 2024, IBGE Censo 2022, SSP-DF 2º Anuário 2025). Indicadores de criticidade 1–5 dos outros painéis são <em>estimativas qualitativas</em>, não estatísticas governamentais.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-copy-curadoria">
+                        <i data-lucide="copy"></i> Copiar Resumo Curado
+                    </button>
+                </div>
+
+                <div class="cur-legend">
+                    <span class="cur-badge confirmed"><i data-lucide="check-circle"></i> Confirmado (fonte oficial)</span>
+                    <span class="cur-badge editorial"><i data-lucide="pen-line"></i> Editorial (roteiro / narrativa)</span>
+                    <span class="cur-badge corrected"><i data-lucide="alert-triangle"></i> Corrigido neste painel</span>
+                </div>
+
+                <div class="cur-filters glass">
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="curadoria-search" placeholder="Buscar RA, tema ou dado verificado...">
+                    </div>
+                    <div class="filter-btn-group">
+                        <button class="filter-pill active" data-cur-filter="todos">Todos</button>
+                        <button class="filter-pill" data-cur-filter="macro">Indicadores DF</button>
+                        <button class="filter-pill" data-cur-filter="ras">RAs Curadas</button>
+                        <button class="filter-pill" data-cur-filter="correcoes">Correções</button>
+                        <button class="filter-pill" data-cur-filter="video">Pronto p/ Vídeo</button>
+                    </div>
+                </div>
+
+                <div id="cur-macro-section" class="cur-section">
+                    <div class="cur-section-title">
+                        <h3>Indicadores Macro Verificados</h3>
+                        <p>Dados consolidados aptos para uso em apresentações e peças jornalísticas.</p>
+                    </div>
+                    <div id="cur-macro-grid" class="cur-macro-grid"></div>
+                </div>
+
+                <div id="cur-corrections-section" class="cur-section">
+                    <div class="cur-section-title">
+                        <h3>Correções Aplicadas</h3>
+                        <p>Ajustes feitos após cruzamento entre os painéis existentes e fontes primárias.</p>
+                    </div>
+                    <div id="cur-corrections-list" class="cur-corrections-list"></div>
+                </div>
+
+                <div id="cur-ras-section" class="cur-section">
+                    <div class="cur-section-title">
+                        <h3>12 RAs — Ficha Curada</h3>
+                        <p>Fatos oficiais por região + tema editorial validado para storytelling.</p>
+                    </div>
+                    <div id="cur-ra-grid" class="cur-ra-grid"></div>
+                </div>
+
+                <div id="cur-video-section" class="cur-section">
+                    <div class="cur-section-title">
+                        <h3>Frases Seguras para Roteiros</h3>
+                        <p>Claims aprovados para locução em vídeos — cada item traz a fonte.</p>
+                    </div>
+                    <div id="cur-video-list" class="cur-video-list"></div>
+                </div>
+
+                <div id="cur-no-results" class="glass cur-empty" style="display: none;">
+                    <i data-lucide="search-x"></i>
+                    <p>Nenhum item curado corresponde à busca.</p>
+                </div>
+
+                <div class="cur-sources-footer glass">
+                    <h4><i data-lucide="book-open"></i> Fontes oficiais consultadas</h4>
+                    <ul id="cur-sources-list"></ul>
+                </div>
+            </section>
+
+            <!-- TAB: IDEIAS DE VÍDEOS PARA CAMPANHA -->
+            <section id="tab-campanha" class="tab-content animate-fade-in">
+                <div class="camp-header glass">
+                    <div class="camp-header-text">
+                        <h2><i data-lucide="lightbulb"></i> Ideias de Vídeos para Campanha</h2>
+                        <p>Conceitos para gravar no <strong>Instagram Reels</strong> (9:16) — com foco na <strong>sua pauta</strong>: pontos de Uber no DF, iluminação e banheiros nos parques, calçadas no Lago Norte, postinhos, monitoramento e ações sociais. Cada card traz gancho, cenas, legenda e hashtags.</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-copy-campanha">
+                        <i data-lucide="copy"></i> Copiar Todas as Ideias
+                    </button>
+                </div>
+
+                <div class="camp-legend">
+                    <span class="camp-badge community"><i data-lucide="heart"></i> Ideia da comunidade</span>
+                    <span class="camp-badge data"><i data-lucide="bar-chart-3"></i> Apoiada em dados do painel</span>
+                    <span class="camp-badge format"><i data-lucide="instagram"></i> Instagram Reels · 9:16</span>
+                </div>
+
+                <div class="camp-stats glass">
+                    <div class="camp-stat">
+                        <span class="camp-stat-value" id="camp-stat-total">—</span>
+                        <span class="camp-stat-label">Ideias catalogadas</span>
+                    </div>
+                    <div class="camp-stat">
+                        <span class="camp-stat-value" id="camp-stat-community">—</span>
+                        <span class="camp-stat-label">Ideias da sua pauta</span>
+                    </div>
+                    <div class="camp-stat">
+                        <span class="camp-stat-value" id="camp-stat-themes">7</span>
+                        <span class="camp-stat-label">Temas da sua pauta</span>
+                    </div>
+                </div>
+
+                <div class="camp-filters glass">
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="campanha-search" placeholder="Buscar: Uber, parque, Lago Norte, postinho...">
+                    </div>
+                    <div class="filter-btn-group camp-filter-primary">
+                        <button class="filter-pill active" data-camp-filter="todos">Todos</button>
+                        <button class="filter-pill" data-camp-filter="comunidade">Sua pauta</button>
+                        <button class="filter-pill" data-camp-filter="mobilidade">Mobilidade</button>
+                        <button class="filter-pill" data-camp-filter="seguranca">Segurança</button>
+                        <button class="filter-pill" data-camp-filter="infraestrutura">Infraestrutura</button>
+                        <button class="filter-pill" data-camp-filter="saude">Saúde</button>
+                        <button class="filter-pill" data-camp-filter="acao-social">Ação Social</button>
+                    </div>
+                    <div class="filter-btn-group camp-filter-themes">
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-uber">Uber / Pontos DF</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-iluminacao-parques">Iluminação parques</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-banheiros-parques">Banheiros parques</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-calcadas-lago-norte">Calçadas LN</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-postinho">Postinho</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-monitoramento-lago-norte">Monitoramento LN</button>
+                        <button class="filter-pill camp-theme-pill" data-camp-filter="tema-acao-social">Situação de rua</button>
+                    </div>
+                </div>
+
+                <div id="camp-grid" class="camp-grid"></div>
+
+                <div id="camp-no-results" class="glass camp-empty" style="display: none;">
+                    <i data-lucide="search-x"></i>
+                    <p>Nenhuma ideia corresponde à busca.</p>
+                </div>
+
+                <div class="camp-sources-footer glass">
+                    <h4><i data-lucide="link"></i> Fontes jornalísticas e oficiais usadas nos roteiros</h4>
+                    <ul id="camp-sources-list"></ul>
+                </div>
+            </section>
+
+            <!-- TAB: ALCANCE NO INSTAGRAM -->
+            <section id="tab-instagram" class="tab-content animate-fade-in">
+                <div class="ig-alc-header glass">
+                    <div class="ig-alc-header-text">
+                        <h2><i data-lucide="trending-up"></i> Alcance no Instagram — Ações & Macetes</h2>
+                        <p>Guia prático para publicar os Reels da campanha com <strong>máximo alcance orgânico</strong>: o que fazer antes, durante e depois de postar, como evitar restrições e otimizar entrega — tudo dentro das regras do Instagram.</p>
+                    </div>
+                    <button class="btn btn-instagram" id="btn-copy-ig-checklist" type="button">
+                        <i data-lucide="copy"></i> Copiar Checklist Completo
+                    </button>
+                </div>
+
+                <div class="ig-alc-disclaimer glass">
+                    <i data-lucide="shield-check"></i>
+                    <div>
+                        <strong>Importante:</strong> Esta aba traz estratégias legítimas de crescimento orgânico. Não recomendamos comprar seguidores, usar bots, pods de engajamento falso ou tentar enganar o algoritmo — isso costuma gerar <em>shadowban</em>, remoção de conteúdo ou banimento da conta.
+                    </div>
+                </div>
+
+                <div class="ig-alc-stats glass">
+                    <div class="ig-alc-stat">
+                        <span class="ig-alc-stat-value" id="ig-alc-stat-total">—</span>
+                        <span class="ig-alc-stat-label">Estratégias catalogadas</span>
+                    </div>
+                    <div class="ig-alc-stat">
+                        <span class="ig-alc-stat-value">60 min</span>
+                        <span class="ig-alc-stat-label">Janela crítica pós-post</span>
+                    </div>
+                    <div class="ig-alc-stat">
+                        <span class="ig-alc-stat-value">9:16</span>
+                        <span class="ig-alc-stat-label">Formato nativo Reels</span>
+                    </div>
+                </div>
+
+                <div class="ig-alc-filters glass">
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="ig-alc-search" placeholder="Buscar: shadowban, hashtags, primeira hora, campanha...">
+                    </div>
+                    <div class="filter-btn-group ig-alc-filter-group">
+                        <button class="filter-pill active" data-ig-filter="todos">Todos</button>
+                        <button class="filter-pill" data-ig-filter="pre">Antes de postar</button>
+                        <button class="filter-pill" data-ig-filter="durante">Na publicação</button>
+                        <button class="filter-pill" data-ig-filter="pos">Depois de postar</button>
+                        <button class="filter-pill" data-ig-filter="restricao">Evitar restrição</button>
+                        <button class="filter-pill" data-ig-filter="macete">Macetes de alcance</button>
+                        <button class="filter-pill" data-ig-filter="campanha">Ações da campanha</button>
+                        <button class="filter-pill ig-burlar-pill" data-ig-filter="burlar">Zona burlar</button>
+                    </div>
+                </div>
+
+                <div id="ig-alc-grid" class="ig-alc-grid"></div>
+
+                <div id="ig-alc-no-results" class="glass ig-alc-empty" style="display: none;">
+                    <i data-lucide="search-x"></i>
+                    <p>Nenhuma estratégia corresponde à busca.</p>
+                </div>
+
+                <div id="ig-alc-burlar-zone" class="ig-alc-burlar-zone glass">
+                    <div class="ig-alc-burlar-head">
+                        <h3><i data-lucide="eye-off"></i> Zona Burlar — Táticas Agressivas</h3>
+                        <span class="ig-alc-burlar-count"><span id="ig-alc-stat-burlar">10</span> táticas</span>
+                    </div>
+                    <p id="ig-alc-burlar-disclaimer" class="ig-alc-burlar-disclaimer"></p>
+                    <div id="ig-alc-burlar-grid" class="ig-alc-grid ig-alc-burlar-grid"></div>
+                </div>
+
+                <div class="ig-alc-timeline glass">
+                    <h3><i data-lucide="clock"></i> Linha do tempo ideal — do roteiro ao alcance</h3>
+                    <div id="ig-alc-timeline" class="ig-alc-timeline-steps"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
