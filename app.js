@@ -301,6 +301,81 @@ const RAsData = {
         quote: '"Morar no 4º andar significa ficar sem água na torneira de tarde porque a pressão não sobe. E para trabalhar, preciso andar 2 km para deixar meu filho com a avó porque a fila da creche é eterna."',
         storyDesc: "Camila é mãe solo e lida com o isolamento urbano do condomínio planejado sem equipamentos públicos básicos de base. Sua rotina envolve pressões viárias e escassez sanitária constante.",
         actionText: "Ajuste na pressurização da rede da Caesb para os blocos verticais do Paranoá Parque e ampliação emergencial de creches públicas conveniadas."
+    },
+    "sobradinho": {
+        title: "Sobradinho / Sobradinho II",
+        category: "EIXO NORTE & MOBILIDADE",
+        history: "Criada em 1960 para reassentar famílias dos acampamentos da Vila Amauri e do Bananal, Sobradinho (RA V) consolidou-se como polo residencial do extremo norte do DF. Sobradinho II, desmembrada em 1990, absorveu expansão popular sem planejamento integrado. O eixo norte — Sobradinho, Planaltina, Fercal e São Sebastião — depende da BR-020 e da EPIA, saturadas e sem corredor BRT pleno.",
+        stats: [
+            { label: "População (Sobradinho)", val: "70.608 hab. (PDAD 2024)" },
+            { label: "Ruas que alagam na chuva", val: "23,8% dos domicílios" },
+            { label: "Entulho irregular", val: "27,2% nas proximidades" },
+            { label: "Trabalho: usa automóvel", val: "58,7% dos ocupados" }
+        ],
+        problems: [
+            { name: "Saneamento Básico (Esgoto/Água)", val: 2.8, class: "rose" },
+            { name: "Pavimentação & Drenagem", val: 3.8, class: "amber" },
+            { name: "Saúde Pública", val: 3.2, class: "violet" },
+            { name: "Transporte Coletivo", val: 4.5, class: "cyan" },
+            { name: "Segurança Pública", val: 3.0, class: "emerald" },
+            { name: "Educação & Vagas Creches", val: 3.0, class: "pink" },
+            { name: "Lazer, Esporte & Cultura", val: 2.5, class: "blue" },
+            { name: "Regularização Fundiária", val: 2.8, class: "yellow" }
+        ],
+        charName: "Edson (Motorista de aplicativo)",
+        quote: '"Moro em Sobradinho e trabalho no Plano Piloto. Todo dia é BR-020 lotada ou EPIA parada. Quem não tem carro depende de ônibus que demora demais."',
+        storyDesc: "Edson acorda às 5h para cruzar o eixo norte até o centro. A PDAD 2024 mostra que quase 6 em cada 10 trabalhadores de Sobradinho usam automóvel — sinal de transporte coletivo insuficiente. Na chuva, quase 1 em 4 domicílios relata ruas alagadas.",
+        actionText: "Linhas semiexpressas Sobradinho–Plano Piloto via BR-020, conclusão da pavimentação da DF-440 em Sobradinho II e mutirão de drenagem pluvial nos setores com 23,8% de alagamento."
+    },
+    "fercal": {
+        title: "Fercal",
+        category: "ISOLAMENTO & VULNERABILIDADE",
+        history: "RA no extremo norte do DF, limítrofe a Sobradinho II. Formada por chácaras e assentamentos rurais, concentra uma das menores rendas per capita do Distrito Federal e figura entre as piores em mobilidade no IBEU-DF. A distância de ~40 km do Plano Piloto transforma serviços básicos em jornada extenuante.",
+        stats: [
+            { label: "Renda Per Capita", val: "R$ 959,90 / mês" },
+            { label: "Posição no DF", val: "3ª menor renda per capita" },
+            { label: "Mobilidade (IBEU)", val: "Entre as piores RAs" },
+            { label: "IVS-DF", val: "Vulnerabilidade social elevada" }
+        ],
+        problems: [
+            { name: "Saneamento Básico (Esgoto/Água)", val: 4.0, class: "rose" },
+            { name: "Pavimentação & Drenagem", val: 4.5, class: "amber" },
+            { name: "Saúde Pública", val: 4.2, class: "violet" },
+            { name: "Transporte Coletivo", val: 5.0, class: "cyan" },
+            { name: "Segurança Pública", val: 3.5, class: "emerald" },
+            { name: "Educação & Vagas Creches", val: 4.0, class: "pink" },
+            { name: "Lazer, Esporte & Cultura", val: 4.5, class: "blue" },
+            { name: "Regularização Fundiária", val: 4.2, class: "yellow" }
+        ],
+        charName: "Dona Maria (Aposentada)",
+        quote: '"Aqui no Fercal o ônibus passa raro. Para ir ao médico de verdade, é pegar estrada de terra e depois mais duas conduções."',
+        storyDesc: "Dona Maria vive no topo do mapa do DF, vizinha a Sobradinho II. Com renda per capita de R$ 959,90, ela representa a RA esquecida: entulho irregular, transporte precário e distância que impede emprego e saúde de qualidade.",
+        actionText: "Regularização fundiária humanitária, linhas de ônibus regulares Fercal–Sobradinho–Plano Piloto e UBS com horário ampliado no extremo norte."
+    },
+    "sao-sebastiao": {
+        title: "São Sebastião",
+        category: "EXPANSÃO URBANA & VIAS",
+        history: "RA do eixo norte-leste que cresceu rápido como destino de moradia popular acessível. Integra o Bloco 3 de prioridade do PDOT (expansão urbana). A DF-473 concentra o gargalo viário diário — crescimento habitacional sem drenagem e transporte proporcional.",
+        stats: [
+            { label: "Prioridade PDOT", val: "Bloco 3 — Expansão Urbana" },
+            { label: "Gargalo principal", val: "DF-473 (congestionamento diário)" },
+            { label: "Ruas alagadas (DF)", val: "31,6% dos domicílios" },
+            { label: "Eixo viário", val: "Norte/Leste — BR-020 adjacente" }
+        ],
+        problems: [
+            { name: "Saneamento Básico (Esgoto/Água)", val: 3.5, class: "rose" },
+            { name: "Pavimentação & Drenagem", val: 4.2, class: "amber" },
+            { name: "Saúde Pública", val: 3.5, class: "violet" },
+            { name: "Transporte Coletivo", val: 4.6, class: "cyan" },
+            { name: "Segurança Pública", val: 3.8, class: "emerald" },
+            { name: "Educação & Vagas Creches", val: 3.8, class: "pink" },
+            { name: "Lazer, Esporte & Cultura", val: 3.5, class: "blue" },
+            { name: "Regularização Fundiária", val: 3.5, class: "yellow" }
+        ],
+        charName: "Anderson (Técnico de informática)",
+        quote: '"São Sebastião cresceu, mas a DF-473 não aguenta. Todo dia é fila. Quando chove, some calçada e sobra lama."',
+        storyDesc: "Anderson perde horas no trânsito da DF-473 para chegar ao emprego. A expansão urbana do eixo norte-leste — junto a Sobradinho e Planaltina — prova que moradia barata sem infraestrutura custa tempo, saúde e oportunidade.",
+        actionText: "Duplicação e drenagem da DF-473, reforço de linhas de ônibus inter-RA e obras de contenção pluvial nos setores com alagamento recorrente."
     }
 };
 
@@ -507,6 +582,23 @@ const ScriptsData = {
             { time: "00:22 - 00:38", video: "Crianças jogando bola em terra batida e poeira. Texto: 'Paranoá Parque: déficit de creches e lazer'.", audio: "O megaprojeto habitacional entregou os prédios, mas esqueceu a estrutura social. Não há creches nem praças de lazer para os jovens.", sfx: "Trilha acústica dedilhada entra rápida." },
             { time: "00:38 - 00:52", video: "Camila em pé no corredor de ônibus lotado, parado em engarrafamento severo na rodovia DF-005.", audio: "Além das torneiras secas no 4º andar e da falta de creches, Camila enfrenta duas horas de trânsito em ônibus lotados para trabalhar.", sfx: "Barulho de motor de ônibus e buzinas." },
             { time: "00:52 - 01:15", video: "Camila lavando mamadeiras usando água de balde no chão de noite. Texto: 'Teto sem estrutura não basta. Queremos água e creches!'.", audio: "A habitação popular precisa vir acompanhada de dignidade e infraestrutura. Camila e as famílias exigem água e creches. Compartilhe.", sfx: "Música encerra com acorde de violão dramático." }
+        ]
+    },
+    "sobradinho": {
+        title: "Sobradinho: O Eixo Norte no Engarrafamento",
+        meta: {
+            style: "Instagram Reels (9:16)",
+            duration: "~ 70s",
+            music: "Batida urbana com violão do sertão — identidade nordestina do eixo norte",
+            trigger: "Mobilidade pendular e drenagem precária"
+        },
+        narrationOnly: "Setenta mil pessoas moram em Sobradinho. Mas quando o assunto é ir trabalhar no Plano Piloto, a cidade vira fila. Este é o Edson. Motorista de aplicativo, ele mora no extremo norte do DF e cruza todo dia a BR-020 ou a EPIA — rodovias saturadas do eixo norte. A PDAD 2024 mostra: 58,7% dos trabalhadores de Sobradinho usam automóvel para ir ao emprego. Isso não é luxo. É falta de transporte coletivo digno. Sobradinho tem hospital regional, seis UBSs e 93,9% de vias asfaltadas — mas 23,8% dos moradores ainda veem a rua alagar na chuva, 27,2% convivem com entulho irregular e 10,1% reportam esgoto a céu aberto. Vizinhos como Fercal, Planaltina e São Sebastião vivem a mesma lógica: moradia no norte, emprego no centro, tempo perdido no caminho. Sobradinho não pede privilégio. Pede ônibus expresso, drenagem e urbanização de Sobradinho II. Compartilhe.",
+        timeline: [
+            { time: "00:00 - 00:08", video: "Placa 'Sobradinho' na BR-020 com fila de carros parados. Texto: '70.608 hab. · PDAD 2024'.", audio: "Setenta mil pessoas moram em Sobradinho. Mas quando o assunto é ir trabalhar no Plano Piloto, a cidade vira fila.", sfx: "Buzinas e motor diesel." },
+            { time: "00:08 - 00:22", video: "Edson no volante, olhando Waze com atraso. Relógio marca 06h40.", audio: "Este é o Edson. Motorista de aplicativo, ele cruza todo dia a BR-020 ou a EPIA — rodovias saturadas do eixo norte.", sfx: "Notificação de corrida no celular." },
+            { time: "00:22 - 00:38", video: "Infográfico: '58,7% usam carro para trabalhar · 23,8% ruas alagam · 27,2% entulho'.", audio: "Quase 6 em cada 10 trabalhadores usam carro — sinal de transporte insuficiente. Quase 1 em 4 vê a rua alagar. Mais de 1 em 4 convive com entulho.", sfx: "Trilha percussiva cresce." },
+            { time: "00:38 - 00:52", video: "Mapa animado: Sobradinho, Fercal, Planaltina, São Sebastião conectados à BR-020.", audio: "Fercal, Planaltina e São Sebastião vivem a mesma lógica: moradia no norte, emprego no centro, tempo perdido no caminho.", sfx: "Violão sertanejo de fundo." },
+            { time: "00:52 - 01:10", video: "Rua alagada em Sobradinho após chuva. Texto: 'Eixo norte merece transporte e drenação'.", audio: "Sobradinho não pede privilégio. Pede ônibus expresso, drenagem e urbanização. Compartilhe.", sfx: "Música encerra com tom de cobrança cívica." }
         ]
     },
     "fercal": {
@@ -2130,6 +2222,55 @@ const CuradoriasData = {
                 { text: "Paranoá Parque: megaprojeto habitacional vertical a partir de 2014.", source: "GDF / Caesb" },
                 { text: "Bloco 1 — alta vulnerabilidade social.", source: "IVS-DF / PDOT" }
             ]
+        },
+        {
+            id: "sobradinho",
+            name: "Sobradinho / Sobradinho II",
+            theme: "Eixo norte & mobilidade",
+            editorial: "BR-020 saturada, carro como única saída e alagamentos locais.",
+            search: "sobradinho br-020 transporte entulho alagamento pdad",
+            verified: [
+                { text: "70.608 habitantes (PDAD-A 2024).", source: "IPEDF" },
+                { text: "58,7% dos ocupados usam automóvel para ir ao trabalho.", source: "PDAD-A 2024 / RA Sobradinho" },
+                { text: "23,8% relatam ruas alagadas; 27,2% entulho irregular; 10,1% esgoto a céu aberto.", source: "PDAD-A 2024 / RA Sobradinho" },
+                { text: "Bacia de Transporte 1 (Viação Piracicabana); terminais Sobradinho Centro e Mini Terminal.", source: "SEMOB / PDAD" }
+            ]
+        },
+        {
+            id: "fercal",
+            name: "Fercal",
+            theme: "Isolamento & baixa renda",
+            editorial: "Vizinha a Sobradinho II; renda e mobilidade entre as piores do DF.",
+            search: "fercal renda isolamento ivs ibeu norte",
+            verified: [
+                { text: "Renda per capita: R$ 959,90 (3ª menor do DF).", source: "PDAD-A 2024" },
+                { text: "Entre RAs de maior IVS-DF (série 2018–2021).", source: "Codeplan / IPEDF" },
+                { text: "Mobilidade crítica no IBEU-DF 2021.", source: "IPEDF" }
+            ]
+        },
+        {
+            id: "sao-sebastiao",
+            name: "São Sebastião",
+            theme: "Expansão urbana & DF-473",
+            editorial: "Gargalo viário diário no eixo norte-leste, adjacente ao corredor Sobradinho–Planaltina.",
+            search: "são sebastião df-473 pdot bloco 3 trânsito",
+            verified: [
+                { text: "Bloco 3 — Expansão Urbana (PDOT).", source: "Seduh / PDOT" },
+                { text: "31,6% dos domicílios do DF relatam ruas que alagam (referência territorial).", source: "PDAD-A 2024" },
+                { text: "Eixo Norte/Leste citado no painel técnico junto a Planaltina e Sobradinho (BR-020).", source: "Painel Voz das RAs" }
+            ]
+        },
+        {
+            id: "planaltina-vizinha",
+            name: "Planaltina / Arapoanga (vizinha)",
+            theme: "Distância & BR-020",
+            editorial: "40 km do Plano Piloto; jornadas de 3–4 h em ônibus lotados.",
+            search: "planaltina arapoanga br-020 distância transporte",
+            verified: [
+                { text: "RA histórica mais antiga do DF (1859).", source: "GDF" },
+                { text: "Arapoanga tornou-se RA própria em 2022.", source: "GDF" },
+                { text: "Entre piores índices de mobilidade no IBEU-DF 2021.", source: "IPEDF" }
+            ]
         }
     ],
     videoFacts: [
@@ -2186,6 +2327,12 @@ const CuradoriasData = {
             search: "planaltina distância unb",
             text: "Planaltina é a região administrativa mais antiga do DF (1859) e figura entre as piores em mobilidade no IBEU-DF.",
             source: "GDF / IPEDF 2021"
+        },
+        {
+            category: "video",
+            search: "sobradinho br-020 transporte pdad",
+            text: "Em Sobradinho, 58,7% dos trabalhadores usam automóvel para ir ao emprego — e 23,8% dos moradores veem a rua alagar na chuva (PDAD-A 2024).",
+            source: "PDAD-A 2024 / RA Sobradinho"
         },
         {
             category: "video",
@@ -3310,6 +3457,28 @@ const CampanhaIdeiasData = {
             priority: "media",
             relatedScript: "sao-sebastiao",
             search: "são sebastião df-473 trânsito engarrafamento"
+        },
+        {
+            id: "sobradinho-br020",
+            category: "mobilidade",
+            origin: "panel",
+            ra: "Sobradinho / Sobradinho II",
+            location: "BR-020, EPIA, Terminal Sobradinho Centro",
+            format: "Reels / POV motorista",
+            duration: "70s",
+            title: "Sobradinho: 70 Mil Moradores, Uma BR-020 Saturada",
+            hook: "58,7% vão trabalhar de carro — porque ônibus não dá conta.",
+            concept: "Edson cruza o eixo norte todo dia. Contraste: hospital regional existe, mas o tempo de deslocamento rouba a vida.",
+            scenes: [
+                "Fila na BR-020 ao amanhecer.",
+                "Infográfico PDAD: 23,8% alagamento · 27,2% entulho.",
+                "Mapa: Sobradinho, Fercal, Planaltina, São Sebastião no mesmo eixo."
+            ],
+            dataAnchor: "Sobradinho: 70.608 hab., 58,7% automóvel casa-trabalho, 23,8% ruas alagadas (PDAD-A 2024 / RA Sobradinho).",
+            cta: "Roteiro: 'Sobradinho: O Eixo Norte no Engarrafamento'.",
+            priority: "alta",
+            relatedScript: "sobradinho",
+            search: "sobradinho br-020 transporte eixo norte engarrafamento"
         },
         {
             id: "santa-maria-creche",
@@ -4844,6 +5013,23 @@ const TechPortalData = {
             where: "Sede da Administração Regional do seu bairro · 156",
             tip: "Campanha Voz das RAs existe para cobrar exatamente isso — use sua voz.",
             search: "administração regional ra bairro zeladoria buraco iluminação df"
+        },
+        {
+            id: "tech-transporte-eixo-norte",
+            category: "trabalho",
+            title: "Eixo Norte (Sobradinho, Planaltina, Fercal): como ir ao trabalho ou escola",
+            summary: "Moradores do norte do DF dependem de BR-020, EPIA e ônibus da Bacia 1. Saiba rotas, terminais e direitos.",
+            steps: [
+                "Terminais em Sobradinho: Sobradinho Centro e Mini Terminal (Viação Piracicabana — Bacia 1).",
+                "Consulte linhas no app DF no Ponto ou ligue 156 para horários atualizados.",
+                "Plano Piloto: prepare-se para viagens longas — muitas linhas passam pela BR-020/EPIA.",
+                "Sem carro? Chegue cedo ao terminal — lotação é comum no pico.",
+                "Problema de transporte recorrente: registre na Administração Regional e na Ouvidoria da SEMOB (156)."
+            ],
+            documents: ["Cartão do transporte (se tiver)", "Endereço de origem e destino"],
+            where: "Terminais Sobradinho · Planaltina · São Sebastião · SEMOB · 156",
+            tip: "58,7% dos trabalhadores de Sobradinho usam carro — se você depende de ônibus, não está sozinho na dificuldade.",
+            search: "sobradinho planaltina fercal transporte ônibus br-020 trabalho escola eixo norte"
         },
         {
             id: "tech-duvida-geral",
