@@ -63,6 +63,10 @@
                     <i data-lucide="trending-up"></i>
                     <span>Alcance Instagram</span>
                 </button>
+                <button class="nav-btn" data-tab="tech-df">
+                    <i data-lucide="hand-heart"></i>
+                    <span>Fala que eu te ajudo</span>
+                </button>
             </nav>
             
             <div class="sidebar-footer">
@@ -1737,6 +1741,72 @@
                 <div class="ig-alc-timeline glass">
                     <h3><i data-lucide="clock"></i> Linha do tempo ideal — do roteiro ao alcance</h3>
                     <div id="ig-alc-timeline" class="ig-alc-timeline-steps"></div>
+                </div>
+            </section>
+
+            <!-- TAB: FALA QUE EU TE AJUDO — PORTAL DE DÚVIDAS E PROCEDIMENTOS DO DF -->
+            <section id="tab-tech-df" class="tab-content animate-fade-in">
+                <div class="tech-hero glass">
+                    <div class="tech-hero-content">
+                        <span class="tech-hero-badge"><i data-lucide="heart-handshake"></i> Para quem precisa de apoio</span>
+                        <h2>Fala que eu te ajudo</h2>
+                        <p class="tech-hero-lead">Portal de dúvidas e procedimentos do <strong>Distrito Federal</strong> em linguagem simples. Saúde, documentos, renda, moradia, direitos — passo a passo, sem enrolação.</p>
+                        <p class="tech-hero-sub">Feito para pessoas de <strong>baixa renda</strong> e em situação de <strong>vulnerabilidade</strong>. Você não precisa entender burocracia sozinho — <em>fala que eu te ajudo</em>.</p>
+                    </div>
+                    <div class="tech-hero-actions">
+                        <button class="btn btn-primary" id="btn-tech-copy-all" type="button">
+                            <i data-lucide="copy"></i> Copiar guia completo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tech-quick-links glass">
+                    <h3><i data-lucide="zap"></i> Preciso de ajuda agora</h3>
+                    <div id="tech-quick-grid" class="tech-quick-grid"></div>
+                </div>
+
+                <div class="tech-stats glass">
+                    <div class="tech-stat">
+                        <span class="tech-stat-value" id="tech-stat-total">—</span>
+                        <span class="tech-stat-label">Procedimentos explicados</span>
+                    </div>
+                    <div class="tech-stat">
+                        <span class="tech-stat-value">156</span>
+                        <span class="tech-stat-label">Central GDF (grátis)</span>
+                    </div>
+                    <div class="tech-stat">
+                        <span class="tech-stat-value">181</span>
+                        <span class="tech-stat-label">UBSs no DF</span>
+                    </div>
+                </div>
+
+                <div class="tech-filters glass">
+                    <div class="search-box">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="tech-search" placeholder="Buscar: postinho, CadÚnico, RG, moradia, 156...">
+                    </div>
+                    <div class="filter-btn-group tech-filter-group">
+                        <button class="filter-pill active" data-tech-filter="todos">Todos</button>
+                        <button class="filter-pill" data-tech-filter="saude">Saúde</button>
+                        <button class="filter-pill" data-tech-filter="renda">Renda & benefícios</button>
+                        <button class="filter-pill" data-tech-filter="moradia">Moradia</button>
+                        <button class="filter-pill" data-tech-filter="documentos">Documentos</button>
+                        <button class="filter-pill" data-tech-filter="direitos">Direitos & denúncia</button>
+                        <button class="filter-pill" data-tech-filter="trabalho">Trabalho</button>
+                        <button class="filter-pill" data-tech-filter="emergencia">Emergência</button>
+                    </div>
+                </div>
+
+                <div id="tech-grid" class="tech-grid"></div>
+
+                <div id="tech-no-results" class="glass tech-empty" style="display: none;">
+                    <i data-lucide="search-x"></i>
+                    <p>Nenhum procedimento encontrado. Tente outra palavra ou ligue <strong>156</strong>.</p>
+                </div>
+
+                <div class="tech-sources-footer glass">
+                    <h4><i data-lucide="link"></i> Fontes oficiais do GDF e União</h4>
+                    <ul id="tech-sources-list"></ul>
                 </div>
             </section>
         </main>

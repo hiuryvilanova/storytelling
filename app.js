@@ -945,6 +945,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCuradoriasPanel();
     initCampanhaIdeiasPanel();
     initInstagramAlcancePanel();
+    initTechPortalPanel();
 });
 
 // 3. Tab Navigation Logic
@@ -1064,6 +1065,9 @@ function setupTabs() {
                     break;
                 case "instagram":
                     pageTitle.textContent = "Alcance no Instagram — Ações & Macetes";
+                    break;
+                case "tech-df":
+                    pageTitle.textContent = "Fala que eu te ajudo";
                     break;
             }
         });
@@ -4553,4 +4557,477 @@ function updateInstagramAlcanceStats() {
     const elBurlar = document.getElementById("ig-alc-stat-burlar");
     if (el) el.textContent = InstagramAlcanceData.strategies.length;
     if (elBurlar) elBurlar.textContent = InstagramAlcanceData.strategies.filter(s => s.category === "burlar").length;
+}
+
+// 14. Fala que eu te ajudo — Portal de dúvidas e procedimentos do DF (baixa renda e vulnerabilidade)
+const TechPortalData = {
+    tagline: "Fala que eu te ajudo — tudo sobre o DF em linguagem simples.",
+    categories: {
+        saude: { label: "Saúde", icon: "heart-pulse", accent: "rose" },
+        renda: { label: "Renda & benefícios", icon: "wallet", accent: "emerald" },
+        moradia: { label: "Moradia", icon: "home", accent: "amber" },
+        documentos: { label: "Documentos", icon: "id-card", accent: "cyan" },
+        direitos: { label: "Direitos & denúncia", icon: "scale", accent: "violet" },
+        trabalho: { label: "Trabalho", icon: "briefcase", accent: "yellow" },
+        emergencia: { label: "Emergência", icon: "phone-call", accent: "rose" }
+    },
+    quickLinks: [
+        { label: "Ligar 156 (GDF)", desc: "Informações e serviços do Governo do DF", tel: "156", icon: "phone" },
+        { label: "SAMU 192", desc: "Emergência médica", tel: "192", icon: "ambulance" },
+        { label: "Polícia 190", desc: "Emergência policial", tel: "190", icon: "shield" },
+        { label: "CVV 188", desc: "Apoio emocional — 24h, grátis", tel: "188", icon: "heart" },
+        { label: "Buscar UBS", desc: "Posto de saúde mais perto", url: "https://info.saude.df.gov.br/busca-saude-ubs/", icon: "map-pin" },
+        { label: "Defensoria Pública", desc: "Advogado grátis se você não pode pagar", url: "https://www.defensoria.df.gov.br/", icon: "scale" }
+    ],
+    sources: [
+        { name: "Busca Saúde — SES-DF", url: "https://info.saude.df.gov.br/busca-saude-ubs/" },
+        { name: "Meu SUS Digital", url: "https://meususdigital.saude.gov.br/" },
+        { name: "CadÚnico — Gov.br", url: "https://www.gov.br/pt-br/servicos/inscrever-se-no-cadastro-unico-para-programas-sociais-do-governo-federal" },
+        { name: "Defensoria Pública do DF", url: "https://www.defensoria.df.gov.br/" },
+        { name: "Central 156 — GDF", url: "https://www.df.gov.br/category/156/" },
+        { name: "Agência Brasília — Hotel Social", url: "https://www.agenciabrasilia.df.gov.br/" }
+    ],
+    procedures: [
+        {
+            id: "tech-ubs-postinho",
+            category: "saude",
+            title: "Como usar o postinho (UBS) do seu bairro",
+            summary: "Todo morador tem direito ao SUS. A UBS é a porta de entrada — consulta, vacina, encaminhamento.",
+            steps: [
+                "Descubra sua UBS de referência: acesse Busca Saúde (link abaixo) ou ligue 156.",
+                "Leve: RG ou CPF, comprovante de residência e Cartão SUS (se tiver).",
+                "Chegue cedo se for sem agendamento — senha por ordem de chegada.",
+                "Peça na recepção: consulta, renovação de receita, vacina ou encaminhamento.",
+                "App Meu SUS Digital: algumas UBSs (ex.: Cruzeiro) permitem agendar consulta pelo celular."
+            ],
+            documents: ["RG ou CPF", "Comprovante de endereço", "Cartão SUS (se já tiver)"],
+            where: "181 UBSs no DF · Busca Saúde: info.saude.df.gov.br/busca-saude-ubs/",
+            tip: "55% dos moradores usaram saúde nos últimos 12 meses (PDAD 2024) — é seu direito, não favor.",
+            search: "postinho ubs saúde sus consulta agendamento df"
+        },
+        {
+            id: "tech-cartao-sus",
+            category: "saude",
+            title: "Como tirar ou atualizar o Cartão SUS",
+            summary: "Cartão SUS é gratuito. Na UBS eles cadastram ou atualizam na hora.",
+            steps: [
+                "Vá à UBS mais próxima com documento com foto e CPF.",
+                "Na recepção, peça: 'Quero cadastrar no SUS' ou 'Atualizar meu cadastro'.",
+                "Informe endereço, telefone e nome da mãe (dados básicos).",
+                "Receba o número do Cartão SUS — pode ser só o número, sem cartão físico.",
+                "Guarde o número no celular. Meu SUS Digital usa o mesmo cadastro."
+            ],
+            documents: ["RG ou certidão", "CPF", "Comprovante de residência (se tiver)"],
+            where: "Qualquer UBS do DF · App Meu SUS Digital",
+            tip: "Sem comprovante de endereço? CRAS do bairro pode ajudar com declaração.",
+            search: "cartão sus cadastro sus df gratuito"
+        },
+        {
+            id: "tech-cadunico",
+            category: "renda",
+            title: "CadÚnico: como se inscrever ou atualizar",
+            summary: "Cadastro Único abre porta para Bolsa Família, BPC, Tarifa Social de energia e outros programas.",
+            steps: [
+                "Vá ao CRAS (Centro de Referência de Assistência Social) da sua RA.",
+                "Leve RG, CPF de todos da família, comprovante de residência e comprovante de renda (se tiver).",
+                "Peça agendamento ou atendimento para inscrição/atualização no CadÚnico.",
+                "Responda todas as perguntas com honestidade — dados errados podem bloquear benefício.",
+                "Atualize a cada 2 anos ou quando mudar renda, endereço ou composição da família."
+            ],
+            documents: ["RG e CPF de todos", "Comprovante de residência", "Comprovante de renda ou declaração"],
+            where: "CRAS da sua Administração Regional · Ligue 156 para endereço do CRAS",
+            tip: "CadÚnico desatualizado = benefício bloqueado. Atualize sempre que mudar de casa ou emprego.",
+            search: "cadastro único cadunico cras bolsa família inscrição df"
+        },
+        {
+            id: "tech-bolsa-familia",
+            category: "renda",
+            title: "Bolsa Família: quem tem direito e como pedir",
+            summary: "Programa federal de transferência de renda para famílias pobres e em extrema pobreza.",
+            steps: [
+                "Estar inscrito e com CadÚnico atualizado no CRAS.",
+                "Renda per capita dentro dos limites do programa (consulte CRAS ou gov.br).",
+                "Manter criança na escola e cartão de vacina em dia (se aplicável).",
+                "Após cadastro, benefício cai em conta Caixa ou app Caixa Tem.",
+                "Dúvidas ou bloqueio: volte ao CRAS ou ligue 121 (Caixa)."
+            ],
+            documents: ["CadÚnico ativo", "Conta Caixa ou Caixa Tem"],
+            where: "CRAS do bairro · Caixa Econômica · gov.br/bolsa-familia",
+            tip: "SCIA e regiões periféricas concentram extrema pobreza — se você está passando necessidade, vá ao CRAS.",
+            search: "bolsa família cadunico caixa tem renda df"
+        },
+        {
+            id: "tech-bpc-idoso",
+            category: "renda",
+            title: "BPC: benefício para idoso 65+ ou pessoa com deficiência",
+            summary: "Um salário mínimo por mês para quem não tem como se sustentar. Não precisa ter contribuído ao INSS.",
+            steps: [
+                "Inscrição via CadÚnico no CRAS + solicitação do BPC no INSS (app Meu INSS ou agência).",
+                "Idoso: 65 anos ou mais, renda familiar baixa.",
+                "Pessoa com deficiência: laudo médico comprova impedimento de longo prazo.",
+                "INSS analisa — pode demorar. CRAS orienta documentação.",
+                "Aprovado: recebe na conta bancária todo mês."
+            ],
+            documents: ["RG, CPF, CadÚnico", "Comprovantes de renda da família", "Laudo médico (PcD)"],
+            where: "CRAS + INSS (Meu INSS app) · Defensoria ajuda se negado",
+            tip: "Defensoria Pública do DF é gratuita se precisar recorrer de negativa.",
+            search: "bpc loas idoso deficiência inss cras df"
+        },
+        {
+            id: "tech-situacao-rua",
+            category: "moradia",
+            title: "Situação de rua: abrigo, Hotel Social e acolhimento",
+            summary: "O DF tem acolhimento noturno, Hotel Social e equipes de rua. Você tem direito a dignidade.",
+            steps: [
+                "Hotel Social SAAN: 200 vagas/noite (19h–8h), banho, refeições, aceita pets. Fila presencial.",
+                "Ligue 156 ou procure equipe do Plano de Ação para População em Situação de Rua.",
+                "Ação Contra o Frio (Asa Sul): atendimentos sazonais — informação via 156.",
+                "Documentos não são obrigatórios para acolhimento emergencial.",
+                "Coletivos e ONGs complementam — CRAS indica rede local."
+            ],
+            documents: ["Nenhum obrigatório para emergência", "RG ajuda em encaminhamentos"],
+            where: "Hotel Social SAAN · 156 · CRAS · CREAS",
+            tip: "Censo PopRua 2024: 3.521 pessoas no DF — serviço existe, mas fila é real. Vá cedo.",
+            search: "situação de rua abrigo hotel social acolhimento df"
+        },
+        {
+            id: "tech-moradia-deficit",
+            category: "moradia",
+            title: "Programas de moradia e fila habitacional",
+            summary: "Déficit habitacional no DF passa de 100 mil pessoas. Há programas, mas exigem cadastro e paciência.",
+            steps: [
+                "CadÚnico atualizado no CRAS é base para quase todo programa habitacional.",
+                "Informe-se sobre programas ativos: Seduh/GDF, Caixa, Minha Casa Minha Vida — 156 orienta.",
+                "Documentos de renda e composição familiar são essenciais.",
+                "Desconfie de quem cobra para 'colocar na fila' — cadastro oficial é gratuito.",
+                "Defensoria e MPDFT ajudam em casos de despejo irregular."
+            ],
+            documents: ["CadÚnico", "RG, CPF", "Comprovante de renda", "Comprovante de residência"],
+            where: "CRAS · Seduh-DF · Caixa · Defensoria Pública",
+            tip: "Moradia digna é direito. Não aceite aluguel sem contrato ou condições abusivas.",
+            search: "moradia fila habitacional seduh minha casa minha vida df"
+        },
+        {
+            id: "tech-rg-cpf",
+            category: "documentos",
+            title: "RG e CPF: como tirar ou regularizar",
+            summary: "Sem documento, você fica invisível para saúde, emprego e benefícios.",
+            steps: [
+                "CPF: pode tirar online em gov.br ou nas agências dos Correios e Caixa.",
+                "RG (1ª via): postos de identificação do GDF ou Polícia Civil — consulte 156.",
+                "2ª via de RG: geralmente na SSP-DF ou posto de identificação.",
+                "Leve certidão de nascimento ou casamento (se tiver).",
+                "CRAS pode ajudar quem não tem nenhum documento (busca ativa)."
+            ],
+            documents: ["Certidão de nascimento", "Comprovante de residência", "Foto recente (alguns postos)"],
+            where: "Postos de identificação GDF · Correios (CPF) · CRAS (orientação)",
+            tip: "Peça ajuda no CRAS se for analfabeto ou não souber preencher formulário — é direito.",
+            search: "rg cpf documento identidade primeira via df grátis"
+        },
+        {
+            id: "tech-defensoria",
+            category: "direitos",
+            title: "Defensoria Pública: advogado de graça",
+            summary: "Se você não pode pagar advogado, a Defensoria do DF atende de graça.",
+            steps: [
+                "Acesse defensoria.df.gov.br ou vá a uma unidade da Defensoria.",
+                "Leve RG, CPF, comprovante de renda (ou declaração de pobreza).",
+                "Atende: despejo, pensão, benefícios negados, trabalho sem carteira, violência doméstica.",
+                "Agende pelo site ou telefone da unidade mais próxima.",
+                "Atendimento é gratuito — nunca pague 'despachante' da Defensoria."
+            ],
+            documents: ["RG, CPF", "Comprovante de renda ou declaração", "Documentos do caso (contrato, carta, etc.)"],
+            where: "defensoria.df.gov.br · Unidades no Plano Piloto e RAs",
+            tip: "Violência doméstica: ligue 180 (Central da Mulher) — 24h, gratuito.",
+            search: "defensoria pública advogado grátis pobre df direitos"
+        },
+        {
+            id: "tech-procon-156",
+            category: "direitos",
+            title: "Reclamação: Procon, ouvidoria e 156",
+            summary: "Serviço ruim, cobrança indevida ou descaso do poder público — você pode reclamar.",
+            steps: [
+                "156 (GDF): ligação gratuita para reclamar de serviço público do DF.",
+                "Procon-DF: reclamação contra empresa, banco, loja, plano de saúde.",
+                "Ouvidoria da Secretaria responsável (Saúde, Educação, etc.).",
+                "Anote protocolo da reclamação — guarde número.",
+                "Defensoria ajuda se ninguém resolver e você for de baixa renda."
+            ],
+            documents: ["RG", "Comprovantes (conta, receita, prints, fotos)"],
+            where: "156 · Procon DF · Ouvidorias do GDF",
+            tip: "Foto + data + endereço valem ouro em reclamação de buraco, poste apagado ou UBS lotada.",
+            search: "reclamação procon 156 ouvidoria df serviço público"
+        },
+        {
+            id: "tech-trabalho-sine",
+            category: "trabalho",
+            title: "Como procurar emprego e registrar carteira",
+            summary: "SINE, SENAC, SENAI e apps oficiais ajudam quem busca primeiro emprego ou recolocação.",
+            steps: [
+                "Cadastro no SINE (Sistema Nacional de Emprego) — postos ou gov.br/trabalho.",
+                "Carteira de trabalho digital: app Carteira de Trabalho Digital (grátis).",
+                "Cursos gratuitos: SENAC, SENAI, Programa Novo Cap (GDF) — pergunte no 156.",
+                "Desconfie de emprego que pede dinheiro adiantado — golpe comum.",
+                "Trabalho informal? Você ainda tem direitos — Defensoria orienta."
+            ],
+            documents: ["RG, CPF", "Carteira de trabalho (digital serve)", "Comprovante de escolaridade (se tiver)"],
+            where: "SINE · SENAC/SENAI · 156 para programas GDF",
+            tip: "CadÚnico + Bolsa Família não impede buscar emprego — informe mudança de renda ao CRAS.",
+            search: "emprego sine carteira trabalho curso grátis df"
+        },
+        {
+            id: "tech-celular-internet",
+            category: "trabalho",
+            title: "Celular e internet baratos (ou de graça)",
+            summary: "Programas sociais e operadoras têm planos populares. CadÚnico pode ajudar.",
+            steps: [
+                "CadÚnico ativo: pergunte no CRAS sobre tarifa social e programas digitais.",
+                "Wi-Fi grátis: bibliotecas públicas, alguns CRAS e espaços comunitários.",
+                "Meu SUS Digital, Gov.br e Caixa Tem funcionam no celular — economize deslocamento.",
+                "Operadoras têm planos 'pré popular' — compare antes de assinar.",
+                "Telecentros e bibliotecas do GDF: computador e internet para uso gratuito."
+            ],
+            documents: ["CadÚnico (para tarifa social)", "CPF"],
+            where: "CRAS · Bibliotecas públicas DF · 156",
+            tip: "App do governo no celular = menos fila física. Peça ajuda a alguém de confiança para instalar.",
+            search: "internet grátis celular tarifa social cadunico df"
+        },
+        {
+            id: "tech-violencia-mulher",
+            category: "emergencia",
+            title: "Violência contra mulher: o que fazer agora",
+            summary: "Violência não é culpa sua. Existe ajuda 24 horas, gratuita e sigilosa.",
+            steps: [
+                "Ligue 180 (Central da Mulher) — orientação, denúncia e encaminhamento.",
+                "Emergência: 190 (Polícia) ou 192 (SAMU).",
+                "Delegacia Especial de Atendimento à Mulher (DEAM) — atendimento presencial.",
+                "Medida protetiva: Defensoria ou DEAM — afasta agressor.",
+                "Abrigo para mulheres em risco — 180 informa vagas."
+            ],
+            documents: ["RG (se tiver)", "Qualquer prova (foto, mensagem, testemunha)"],
+            where: "180 · 190 · DEAM · Defensoria Pública",
+            tip: "Não precisa de BO para pedir medida protetiva. Seu medo é válido.",
+            search: "violência mulher 180 deam medida protetiva df"
+        },
+        {
+            id: "tech-emergencias-numeros",
+            category: "emergencia",
+            title: "Números de emergência — guarde no celular",
+            summary: "Em perigo, ligue. Todos são gratuitos de qualquer telefone.",
+            steps: [
+                "190 — Polícia Militar (crime, violência, flagrante).",
+                "192 — SAMU (emergência médica, acidente, mal súbito).",
+                "193 — Bombeiros (incêndio, resgate, afogamento).",
+                "156 — GDF (informação, reclamação, serviços públicos DF).",
+                "188 — CVV (ideação suicida, crise emocional — 24h).",
+                "180 — Violência contra a mulher.",
+                "121 — Caixa (Bolsa Família e benefícios)."
+            ],
+            documents: [],
+            where: "Qualquer celular, fixo ou orelhão — ligação gratuita",
+            tip: "Salve os números nos contatos. Ensine crianças a ligar 190 e 192.",
+            search: "emergência 190 192 193 156 188 telefone df"
+        },
+        {
+            id: "tech-administracao-regional",
+            category: "direitos",
+            title: "Administração Regional (RA): o que é e para que serve",
+            summary: "Cada bairro pertence a uma RA. Lá você resolve zeladoria, iluminação, buraco na rua.",
+            steps: [
+                "Descubra sua RA: pesquise 'Administração Regional + nome do bairro' ou ligue 156.",
+                "Vá à sede da AR ou ouvidoria com foto do problema (buraco, luz apagada, lixo).",
+                "Peça protocolo por escrito ou número de chamado.",
+                "Iluminação, calçada, poda de árvore: demanda comum nas ARs.",
+                "Não resolveu? Ouvidoria do GDF e 156 para escalar."
+            ],
+            documents: ["Foto do problema", "Endereço exato", "RG (se pedirem)"],
+            where: "Sede da Administração Regional do seu bairro · 156",
+            tip: "Campanha Voz das RAs existe para cobrar exatamente isso — use sua voz.",
+            search: "administração regional ra bairro zeladoria buraco iluminação df"
+        },
+        {
+            id: "tech-duvida-geral",
+            category: "direitos",
+            title: "Não sabe por onde começar? Comece aqui.",
+            summary: "Se está perdido, sem documento, sem renda ou sem casa — o CRAS é o primeiro abraço do Estado.",
+            steps: [
+                "Ligue 156 e diga: 'Preciso de orientação social no bairro X'.",
+                "Vá ao CRAS mais próximo — leve o que tiver de documento.",
+                "Explique sua situação sem vergonha: moradia, comida, saúde, violência.",
+                "Peça encaminhamento: CadÚnico, UBS, Defensoria, abrigo.",
+                "Volte sempre que a situação mudar — atualização é direito."
+            ],
+            documents: ["Leve o que tiver — CRAS atende mesmo incompleto"],
+            where: "CRAS da RA · 156 · Defensoria",
+            tip: "Fala que eu te ajudo — este portal existe para você não caminhar sozinho no DF.",
+            search: "ajuda orientação cras 156 por onde começar vulnerabilidade"
+        }
+    ]
+};
+
+function initTechPortalPanel() {
+    renderTechQuickLinks();
+    renderTechProcedures();
+    renderTechSources();
+    setupTechFilters();
+    setupTechCopyAll();
+    updateTechStats();
+}
+
+function renderTechQuickLinks() {
+    const grid = document.getElementById("tech-quick-grid");
+    if (!grid) return;
+    grid.innerHTML = TechPortalData.quickLinks.map(link => {
+        const href = link.tel ? `tel:${link.tel}` : link.url;
+        const target = link.url ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `
+            <a class="tech-quick-card" href="${href}"${target}>
+                <i data-lucide="${link.icon}"></i>
+                <strong>${link.label}</strong>
+                <span>${link.desc}</span>
+            </a>
+        `;
+    }).join("");
+    lucide.createIcons();
+}
+
+function renderTechProcedures() {
+    const grid = document.getElementById("tech-grid");
+    if (!grid) return;
+
+    grid.innerHTML = TechPortalData.procedures.map(p => {
+        const cat = TechPortalData.categories[p.category] || { label: p.category, icon: "info", accent: "cyan" };
+        return `
+            <article class="tech-card glass" data-tech-category="${p.category}" data-search="${p.search} ${p.title} ${p.summary}">
+                <div class="tech-card-head">
+                    <div class="tech-icon ${cat.accent}"><i data-lucide="${cat.icon}"></i></div>
+                    <div>
+                        <span class="tech-cat">${cat.label}</span>
+                        <h3>${p.title}</h3>
+                    </div>
+                </div>
+                <p class="tech-summary">${p.summary}</p>
+                <div class="tech-block">
+                    <h4><i data-lucide="list-ordered"></i> Passo a passo</h4>
+                    <ol>${p.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+                </div>
+                ${p.documents.length ? `
+                <div class="tech-block docs">
+                    <h4><i data-lucide="file-text"></i> O que levar</h4>
+                    <ul>${p.documents.map(d => `<li>${d}</li>`).join("")}</ul>
+                </div>` : ""}
+                <div class="tech-where">
+                    <i data-lucide="map-pin"></i> <strong>Onde:</strong> ${p.where}
+                </div>
+                <p class="tech-tip"><i data-lucide="lightbulb"></i> ${p.tip}</p>
+                <button class="btn btn-secondary btn-sm tech-copy-one" type="button" data-tech-id="${p.id}">
+                    <i data-lucide="copy"></i> Copiar procedimento
+                </button>
+            </article>
+        `;
+    }).join("");
+
+    grid.querySelectorAll(".tech-copy-one").forEach(btn => {
+        btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-tech-id");
+            const p = TechPortalData.procedures.find(x => x.id === id);
+            if (p) copyTechProcedure(p);
+        });
+    });
+
+    lucide.createIcons();
+}
+
+function renderTechSources() {
+    const list = document.getElementById("tech-sources-list");
+    if (!list) return;
+    list.innerHTML = TechPortalData.sources.map(s =>
+        `<li><a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name}</a></li>`
+    ).join("");
+}
+
+function setupTechFilters() {
+    const searchInput = document.getElementById("tech-search");
+    const pills = document.querySelectorAll("[data-tech-filter]");
+
+    pills.forEach(pill => {
+        pill.addEventListener("click", () => {
+            pills.forEach(p => p.classList.remove("active"));
+            pill.classList.add("active");
+            applyTechFilters(pill.getAttribute("data-tech-filter"), searchInput?.value.toLowerCase() || "");
+        });
+    });
+
+    searchInput?.addEventListener("input", (e) => {
+        const active = document.querySelector("[data-tech-filter].active");
+        applyTechFilters(active?.getAttribute("data-tech-filter") || "todos", e.target.value.toLowerCase());
+    });
+}
+
+function applyTechFilters(category, query) {
+    const items = document.querySelectorAll(".tech-card");
+    const noResults = document.getElementById("tech-no-results");
+    let visible = 0;
+
+    items.forEach(item => {
+        const itemCat = item.getAttribute("data-tech-category");
+        const searchText = item.getAttribute("data-search") || "";
+        const matchesQuery = !query || searchText.toLowerCase().includes(query);
+        const matchesCat = category === "todos" || category === itemCat;
+        const show = matchesQuery && matchesCat;
+        item.style.display = show ? "" : "none";
+        if (show) visible++;
+    });
+
+    if (noResults) noResults.style.display = visible === 0 ? "flex" : "none";
+}
+
+function copyTechProcedure(p) {
+    const cat = TechPortalData.categories[p.category]?.label || p.category;
+    let text = `FALA QUE EU TE AJUDO\n${p.title.toUpperCase()}\n${"=".repeat(40)}\n\n`;
+    text += `${p.summary}\n\n`;
+    text += `PASSO A PASSO:\n`;
+    p.steps.forEach((s, i) => { text += `${i + 1}. ${s}\n`; });
+    if (p.documents.length) {
+        text += `\nO QUE LEVAR:\n`;
+        p.documents.forEach(d => { text += `• ${d}\n`; });
+    }
+    text += `\nONDE: ${p.where}\n\n`;
+    text += `DICA: ${p.tip}\n`;
+
+    navigator.clipboard.writeText(text).then(() => {
+        showToast("Procedimento copiado — compartilhe com quem precisa!");
+    });
+}
+
+function setupTechCopyAll() {
+    const btn = document.getElementById("btn-tech-copy-all");
+    if (!btn) return;
+
+    btn.addEventListener("click", () => {
+        let text = "FALA QUE EU TE AJUDO\n";
+        text += "Portal de dúvidas e procedimentos do Distrito Federal\n";
+        text += "Para pessoas de baixa renda e vulnerabilidade\n";
+        text += "=".repeat(50) + "\n\n";
+
+        text += "EMERGÊNCIA RÁPIDA:\n";
+        TechPortalData.quickLinks.forEach(l => {
+            text += `• ${l.label}: ${l.tel || l.url} — ${l.desc}\n`;
+        });
+
+        text += "\n\nPROCEDIMENTOS:\n";
+        TechPortalData.procedures.forEach(p => {
+            text += `\n--- ${p.title} ---\n`;
+            p.steps.forEach((s, i) => { text += `  ${i + 1}. ${s}\n`; });
+        });
+
+        navigator.clipboard.writeText(text).then(() => {
+            showToast("Guia completo copiado!");
+        });
+    });
+}
+
+function updateTechStats() {
+    const el = document.getElementById("tech-stat-total");
+    if (el) el.textContent = TechPortalData.procedures.length;
 }
